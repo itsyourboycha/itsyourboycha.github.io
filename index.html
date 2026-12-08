@@ -76,7 +76,10 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .cert img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(15,27,51,.16)}
 .cert p{margin:10px 0 18px;max-width:34em}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
-.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:980px;margin:0 auto}
+.hrail{position:relative;max-width:980px;margin:0 auto}
+.phones{--pg:clamp(10px,3vw,40px);display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2*var(--pg))/3);gap:var(--pg);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;padding:28px 0 70px;margin:-28px 0 -70px;overscroll-behavior-x:contain}
+.phones::-webkit-scrollbar{display:none}
+.phones .phone{scroll-snap-align:start}
 .phone{position:relative;aspect-ratio:9/16;border-radius:clamp(14px,2.4vw,30px);border:clamp(4px,.7vw,8px) solid var(--ink);overflow:hidden;background:#000;box-shadow:0 20px 44px rgba(15,27,51,.22);cursor:pointer;padding:0;display:block;width:100%;color:#fff;text-align:left}
 .phone>svg{position:absolute;inset:0;width:100%;height:100%}
 .phone .ep{position:absolute;top:10px;left:10px;font:700 13px "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px}
@@ -183,7 +186,7 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 .sample{font-size:13px;color:var(--soft)}
 @media(max-width:720px){.jobs li{grid-template-columns:minmax(0,1fr)}.cert{grid-template-columns:minmax(0,1fr)}.hero-top .acts{justify-content:flex-start}}
 @media(max-width:720px){.hero-top,.about,.contact{grid-template-columns:minmax(0,1fr)}.player{grid-template-columns:minmax(0,1fr);justify-items:center;padding:16px}.player .phone{width:min(250px,calc(52vh*9/16))}.info{width:100%}}
-@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal.sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .lbl{padding:6px 8px;font-size:12px}.gal .lbl span{display:none}.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 10px 24px rgba(15,27,51,.2)}.phones .phone:nth-child(2){--ty:-8px}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal.sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .lbl{padding:6px 8px;font-size:12px}.gal .lbl span{display:none}.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 10px 24px rgba(15,27,51,.2)}.phones .phone:nth-child(even){--ty:-8px}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.phone:hover .play{scale:1}}
 #prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
 nav ul a{position:relative}
@@ -205,7 +208,7 @@ nav.open .menu .x2{display:block}
 .js .rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s ease,transform .25s ease,box-shadow .25s,border-color .25s}
 .js .rv.in{opacity:1;translate:0 0}
 .phone{transform:translateY(var(--ty,0px)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease,box-shadow .3s,opacity .7s ease,translate .7s ease}
-.phones .phone:nth-child(2){--ty:-18px}
+.phones .phone:nth-child(even){--ty:-18px}
 .phones .phone:hover{box-shadow:0 28px 60px rgba(15,27,51,.32)}
 .player .phone{--ty:0px}
 .panel{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
@@ -214,7 +217,7 @@ nav.open .menu .x2{display:block}
 .panel:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 14px 30px rgba(15,27,51,.10)}
 .panel>*{position:relative}
 @media(max-width:720px){.menu{display:grid}nav ul{display:none;width:100%;flex-direction:column;gap:0;padding:6px 0 2px}nav.open ul{display:flex}nav ul li+li{border-top:1px solid var(--line)}nav ul a{padding:13px 0;width:100%;font-size:17px}nav ul a::after{display:none}nav ul a.on{color:var(--acct)}}
-@media(max-width:600px){.phones .phone:nth-child(2){--ty:-8px}#top-btn{right:14px;bottom:14px}}
+@media(max-width:600px){.phones .phone:nth-child(even){--ty:-8px}#top-btn{right:14px;bottom:14px}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:0 0;transition:none}.phone,.panel{transition:none}.panel:hover{transform:none}.rot::after{animation:none}#prog{display:none}}
 .rail{position:relative}
 .rail::before,.rail::after{content:"";position:absolute;top:0;bottom:0;width:56px;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
@@ -244,6 +247,11 @@ nav.open .menu .x2{display:block}
 .track span{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--acc);transition:width .15s}
 .rcount{font-size:14px;font-weight:600;white-space:nowrap;color:color-mix(in srgb,var(--bg) 75%,transparent);min-width:7.5em;text-align:right}
 .railbar.solo{display:none}
+.phones.rolling,.work.rolling{scroll-snap-type:none}
+.hrail::before,.hrail::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
+.hrail::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.hrail::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.hrail.fl::before,.hrail.fr::after{opacity:1}
 @media(max-width:600px){.work{grid-auto-columns:68vw;gap:14px}.arw{width:42px;height:42px}.rcount{min-width:0}}
 @media(prefers-reduced-motion:reduce){.new{animation:none}.work .item:hover{transform:none}}
 </style>
@@ -259,7 +267,7 @@ nav.open .menu .x2{display:block}
 <div><p class="hi">Hi, I'm Charlito, your <span class="rot" id="rot">digital marketing assistant</span></p><h1>I help businesses get found online.</h1><p class="lead">SEO, Google Ads, Meta Ads, GoHighLevel and creative design, from keyword research to the landing page.</p></div>
 <div class="acts"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#portfolio">See my portfolio</a></div>
 </div>
-<div class="phones" id="heroPhones"></div>
+<div class="hrail" id="hrail"><div class="phones" id="heroPhones" tabindex="-1"></div></div>
 <p class="note">My latest creative project: a faceless Shorts series I write and animate. Tap a screen to play it.</p>
 </div></header>
 
@@ -392,7 +400,7 @@ eps.forEach((e,i)=>{e.n=e.n||'Ep '+String(i+1).padStart(2,'0');e.caps=e.caps||[]
 const $=s=>document.querySelector(s);
 const thumb=e=>`<img src="https://i.ytimg.com/vi/${e.yt}/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'">`;
 const card=(e,i)=>`<button class="phone" type="button" data-i="${i}" aria-label="Play ${e.n}: ${e.title}">${e.art?e.art():thumb(e)}<span class="ep">${e.n}</span>${i===eps.length-1?'<span class="new">NEW</span>':''}<span class="play"></span>${e.caps[0]?`<span class="cap">${e.caps[0]}</span>`:''}</button>`;
-$('#heroPhones').innerHTML=eps.map((e,i)=>[e,i]).slice(-3).map(([e,i])=>card(e,i)).join('');
+$('#heroPhones').innerHTML=eps.map((e,i)=>[e,i]).reverse().map(([e,i])=>card(e,i)).join('');
 $('#epCount').textContent=eps.length;
 
 const tags=['All',...new Set(eps.map(e=>e.tag))];
@@ -492,7 +500,7 @@ if(!uxRM&&'IntersectionObserver' in window){
 const uxRev=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');uxRev.unobserve(el);setTimeout(()=>{el.style.transitionDelay=''},1400)})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('#heroPhones .phone,.head,section>.wrap>h2,.svc .panel,.tabs,.tp,.jobs>li,.cert,#rail,.about>div,.contact>div').forEach(el=>{
 const sib=el.matches('#heroPhones .phone,.svc .panel')?[...el.parentNode.children].indexOf(el):0;
-el.classList.add('rv');if(sib)el.style.transitionDelay=(sib*110)+'ms';uxRev.observe(el)})}
+el.classList.add('rv');if(sib)el.style.transitionDelay=(Math.min(sib,3)*110)+'ms';uxRev.observe(el)})}
 $('#epCount').dataset.count=eps.length;
 const uxCnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;uxCnt.unobserve(e.target);const el=e.target,end=+el.dataset.count;if(uxRM){el.textContent=end;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
 document.querySelectorAll('[data-count]').forEach(el=>uxCnt.observe(el));
@@ -521,6 +529,16 @@ setTimeout(()=>rl.classList.remove('drag'),uxRM?0:350);
 const eat=ev=>{ev.stopPropagation();ev.preventDefault()};rl.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>rl.removeEventListener('click',eat,true),400)});
 rl.addEventListener('dragstart',e=>e.preventDefault());
 railUpd();
+const edgeFade=(sc,wr)=>{const f=()=>{const max=sc.scrollWidth-sc.clientWidth,x=sc.scrollLeft;if(wr.classList.contains('fl')!==(x>2))wr.classList.toggle('fl',x>2);if(wr.classList.contains('fr')!==(x<max-2))wr.classList.toggle('fr',x<max-2)};sc.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()};
+edgeFade($('#heroPhones'),$('#hrail'));
+const edgeRoll=sc=>{if(uxRM||!matchMedia('(hover: hover)').matches)return;let v=0,raf=0,lt=0;
+const stop=()=>{v=0;sc.classList.remove('rolling')};
+const tick=t=>{if(!v){raf=0;return}const dt=lt?Math.min(100,t-lt):16;lt=t;const max=sc.scrollWidth-sc.clientWidth,nx=Math.max(0,Math.min(max,sc.scrollLeft+v*dt/16));sc.scrollLeft=nx;if(nx<=0||nx>=max){stop();raf=0;return}raf=requestAnimationFrame(tick)};
+sc.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sc.classList.contains('drag')){return}const r=sc.getBoundingClientRect(),zone=Math.min(200,r.width*.24),x=e.clientX-r.left,max=sc.scrollWidth-sc.clientWidth;let k=0;
+if(x>r.width-zone&&sc.scrollLeft<max-1)k=(x-(r.width-zone))/zone;else if(x<zone&&sc.scrollLeft>1)k=-(zone-x)/zone;
+v=Math.sign(k)*Math.pow(Math.abs(k),1.4)*13;if(v){sc.classList.add('rolling');if(!raf){lt=0;raf=requestAnimationFrame(tick)}}else stop()});
+sc.addEventListener('pointerleave',stop);sc.addEventListener('pointerdown',stop)};
+edgeRoll($('#heroPhones'));edgeRoll(rl);
 }
 </script>
 </body>
