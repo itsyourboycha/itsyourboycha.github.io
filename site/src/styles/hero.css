@@ -10,7 +10,7 @@
 .hero__tint { display: none; }
 .hero__shade {
   position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(1,45,25,.35) 0%, rgba(1,45,25,.2) 30%, rgba(1,45,25,.38) 60%, rgba(1,45,25,.85) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,0) 28%, rgba(0,0,0,.2) 55%, rgba(0,0,0,.72) 100%);
 }
 
 .hero__title {

@@ -171,7 +171,7 @@ export const club: {
 } = {
   headline: ['Marketing is', 'my happy place.'],
   aside: {
-    media: { src: 'img/me.jpg', tone: 'tea', alt: 'Charlito Rebuyas' },
+    media: { src: 'img/pic.jpg', tone: 'tea', alt: 'Charlito Rebuyas' },
     text: 'Bachelor of Science in Computer Engineering, Western Leyte College (2024). My thesis was Project MARS: Modern Agriculture Revolutionizing System. I bring attention to detail, creativity and a willingness to learn to every client.',
   },
   lists: [
