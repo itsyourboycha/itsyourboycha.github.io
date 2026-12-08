@@ -118,7 +118,9 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .jobs ul{margin:0;padding-left:20px}
 .jobs ul li{display:list-item;padding:0;border:0;margin-bottom:6px;font-size:15.5px}
 .jobs ul li:last-child{border:0}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:36px}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+@media(max-width:1100px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.svc{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
 .panel p{font-size:15.5px;color:var(--soft)}
 .panel li{font-size:15px}
@@ -254,6 +256,66 @@ nav.open .menu .x2{display:block}
 .hrail.fl::before,.hrail.fr::after{opacity:1}
 @media(max-width:600px){.work{grid-auto-columns:68vw;gap:14px}.arw{width:42px;height:42px}.rcount{min-width:0}}
 @media(prefers-reduced-motion:reduce){.new{animation:none}.work .item:hover{transform:none}}
+@property --lk{syntax:'<integer>';inherits:false;initial-value:120}
+.viz{position:relative;height:156px;border-radius:14px;background:#0f1b33;border:1px solid #26324d;margin:-8px -8px 20px;overflow:hidden;color:#e8edf6;font:600 11px/1.2 "Plus Jakarta Sans",sans-serif}
+.viz svg{width:12px;height:12px;stroke:currentColor;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.v-seo{padding:12px}
+.sbar{display:flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:999px;background:#1b2742;border:1px solid #2f3d5e;color:#9eabc2}
+.sbar span{display:inline-block;overflow:hidden;white-space:nowrap;width:0;color:#e8edf6;border-right:2px solid #f3c13a;animation:type 7s steps(27) infinite}
+@keyframes type{0%{width:0}18%,100%{width:27ch}}
+.serp{position:relative;height:100px;margin-top:10px}
+.res{position:absolute;left:0;right:0;height:28px;border-radius:8px;padding:5px 9px;background:#16213a;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.res b{display:block;height:6px;width:55%;border-radius:3px;background:#3d5a99;font-size:0}
+.res s{display:block;height:4px;width:80%;border-radius:2px;background:#2b3a5a}
+.res.you{background:#2a2a1a;border:1px solid #f3c13a;z-index:1}
+.res.you b{height:auto;width:auto;background:none;font-size:10px;color:#f3c13a}
+.res em{position:absolute;right:8px;top:50%;translate:0 -50%;font-style:normal;font-weight:800;background:#f3c13a;color:#0f1b33;border-radius:999px;padding:2px 7px;opacity:0;animation:badge 7s infinite}
+.r1{top:0;animation:r1 7s ease-in-out infinite}.r2{top:36px;animation:r2 7s ease-in-out infinite}.res.you{top:72px;animation:you 7s ease-in-out infinite}
+@keyframes you{0%,30%{top:72px}45%,92%{top:0}100%{top:72px}}
+@keyframes r1{0%,30%{top:0}45%,92%{top:36px}100%{top:0}}
+@keyframes r2{0%,30%{top:36px}45%,92%{top:72px}100%{top:36px}}
+@keyframes badge{0%,44%{opacity:0;scale:.5}50%,90%{opacity:1;scale:1}100%{opacity:0}}
+.v-ads{padding:12px;display:flex;flex-direction:column;gap:10px}
+.kpis{display:flex;gap:8px}
+.kpis span{flex:1;background:#16213a;border-radius:8px;padding:6px 8px;color:#9eabc2}
+.kpis b{display:block;font-size:15px;color:#4ade80;margin-top:2px}
+.bars{flex:1;display:flex;align-items:flex-end;gap:7px;border-bottom:1px solid #2f3d5e;padding:0 2px}
+.bars i{flex:1;height:var(--h);border-radius:4px 4px 0 0;background:linear-gradient(#f3c13a,#c98f0a);transform-origin:bottom;animation:grow 5s cubic-bezier(.3,.7,.3,1) infinite;animation-delay:calc(var(--d)*.12s)}
+.bars i:last-child{background:linear-gradient(#4ade80,#1f9d55)}
+@keyframes grow{0%{transform:scaleY(.08)}30%,85%{transform:scaleY(1)}100%{transform:scaleY(.08)}}
+.v-flow{padding:28px 12px 10px 14px}
+.live{position:absolute;top:9px;left:14px;display:flex;align-items:center;gap:5px;font-size:9px;color:#4ade80;letter-spacing:.04em;text-transform:uppercase}
+.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ade80;animation:blinkg 1.2s infinite}
+@keyframes blinkg{50%{opacity:.25}}
+.v-flow ol{list-style:none;margin:0;padding:0;display:grid;gap:7px;position:relative}
+.v-flow ol::before{content:"";position:absolute;left:12px;top:12px;bottom:12px;width:2px;background:#2f3d5e}
+.v-flow li{position:relative;margin:0;font-size:11px;display:flex;align-items:center;gap:8px;height:24px;padding-right:8px;width:max-content;max-width:100%;border-radius:999px;background:#16213a;border:1px solid #2f3d5e;animation:lit 4s infinite;animation-delay:calc(var(--n)*1s)}
+.v-flow .ic{width:24px;height:24px;margin:-1px 0 -1px -1px;border-radius:50%;display:grid;place-items:center;background:#22304f;color:#9eabc2;animation:liti 4s infinite;animation-delay:inherit}
+@keyframes lit{0%,24%{border-color:#f3c13a;background:#2a2a1a;color:#fff}30%,100%{border-color:#2f3d5e;background:#16213a}}
+@keyframes liti{0%,24%{background:#f3c13a;color:#0f1b33}30%,100%{background:#22304f;color:#9eabc2}}
+.v-flow .dot{position:absolute;left:21px;top:36px;width:8px;height:8px;border-radius:50%;background:#f3c13a;box-shadow:0 0 0 4px rgba(243,193,58,.25),0 0 14px #f3c13a;animation:travel 4s linear infinite}
+@keyframes travel{0%{top:36px;opacity:1}25%{top:67px}50%{top:98px}75%{top:129px;opacity:1}76%,100%{top:129px;opacity:0}}
+.v-soc{display:grid;grid-template-columns:1.1fr 1fr;gap:10px;padding:12px}
+.art{position:relative;border-radius:10px;background:#1b2742;overflow:hidden}
+.art i{position:absolute;border-radius:8px;animation:place 6s ease-in-out infinite}
+.art .c1{inset:12% 40% 45% 12%;background:#f3c13a;animation-delay:0s}
+.art .c2{inset:45% 12% 12% 30%;background:#4f7cff;border-radius:50%;animation-delay:.3s}
+.art .c3{inset:14% 12% 60% 66%;background:#ff6b4a;animation-delay:.6s}
+@keyframes place{0%{opacity:0;translate:0 18px;scale:.7}15%,85%{opacity:1;translate:0 0;scale:1}100%{opacity:0}}
+.side{display:flex;flex-direction:column;gap:7px;padding-top:6px}
+.side s{display:block;height:6px;border-radius:3px;background:#2f3d5e;width:90%}
+.side s.sh{width:60%}
+.lk{margin-top:auto;display:flex;align-items:center;gap:6px}
+.hrt{color:#ff4d6d;display:grid;animation:pop 2s infinite}
+.hrt svg,.fly svg{width:18px;height:18px;fill:currentColor;stroke:none}
+@keyframes pop{0%,100%{scale:1}10%{scale:1.35}20%{scale:1}}
+.likes{font-size:13px;counter-reset:lk var(--lk);animation:likes 6s linear infinite}
+.likes::after{content:counter(lk) " likes"}
+@keyframes likes{from{--lk:120}to{--lk:486}}
+.fly{position:absolute;right:calc(18% + var(--f)*14px);bottom:30px;color:#ff4d6d;opacity:0;animation:fly 3s ease-out infinite;animation-delay:calc(var(--f)*.9s)}
+@keyframes fly{0%{opacity:0;translate:0 0;scale:.6}20%{opacity:1}100%{opacity:0;translate:calc((var(--f) - 1)*14px) -90px;scale:1.1}}
+.panel:hover .viz{border-color:color-mix(in srgb,#f3c13a 50%,#26324d)}
+@media(prefers-reduced-motion:reduce){.viz *,.viz *::before{animation:none!important}.sbar span{width:27ch}.res.you{top:0}.r1{top:36px}.r2{top:72px}.res em{opacity:1}.v-flow .dot{display:none}.fly{display:none}}
 </style>
 </head>
 <body>
@@ -274,10 +336,11 @@ nav.open .menu .x2{display:block}
 <section class="band alt" id="services"><div class="wrap">
 <h2>What I do</h2>
 <div class="svc">
-<div class="panel"><h3>SEO</h3><p>Keyword research, on-page optimization and link building that lift search rankings.</p><ul><li>Meta descriptions and titles</li><li>Image and blog optimization</li><li>Link-building outreach</li></ul></div>
-<div class="panel"><h3>Paid ads</h3><p>Google Ads and Meta Ads campaigns that put offers in front of the right audience.</p><ul><li>Campaign setup</li><li>Ad copy and creatives</li><li>Campaign reporting</li></ul></div>
-<div class="panel"><h3>GoHighLevel and websites</h3><p>Sub-accounts, CRM pipelines and automations, plus responsive sites and landing pages.</p><ul><li>CRM and pipeline setup</li><li>Automation workflows</li><li>Landing page builds</li></ul></div>
-<div class="panel"><h3>Social and design</h3><p>Content planning, scheduling and engagement, with brand graphics and short-form video.</p><ul><li>Facebook and Instagram</li><li>Logos and brand kits</li><li>Video editing</li></ul></div>
+<div class="panel"><div class="viz v-seo" aria-hidden="true"><div class="sbar"><svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>digital marketing assistant</span></div>
+<div class="serp"><div class="res r1"><b></b><s></s></div><div class="res r2"><b></b><s></s></div><div class="res you"><b>yourbusiness.com</b><s></s><em>#1</em></div></div></div><h3>SEO</h3><p>Keyword research, on-page optimization and link building that lift search rankings.</p><ul><li>Meta descriptions and titles</li><li>Image and blog optimization</li><li>Link-building outreach</li></ul></div>
+<div class="panel"><div class="viz v-ads" aria-hidden="true"><div class="kpis"><span>Clicks <b>+38%</b></span><span>ROAS <b>4.2x</b></span></div><div class="bars"><i style="--h:30%;--d:0"></i><i style="--h:42%;--d:1"></i><i style="--h:38%;--d:2"></i><i style="--h:55%;--d:3"></i><i style="--h:62%;--d:4"></i><i style="--h:74%;--d:5"></i><i style="--h:92%;--d:6"></i></div></div><h3>Paid ads</h3><p>Google Ads and Meta Ads campaigns that put offers in front of the right audience.</p><ul><li>Campaign setup</li><li>Ad copy and creatives</li><li>Campaign reporting</li></ul></div>
+<div class="panel"><div class="viz v-flow" aria-hidden="true"><span class="live">Workflow running</span><ol><li style="--n:0"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Form submitted</li><li style="--n:1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/></svg></span>Tag: new lead</li><li style="--n:2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></svg></span>Send SMS + email</li><li style="--n:3"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>Appointment booked</li></ol><i class="dot"></i></div><h3>GoHighLevel and websites</h3><p>Sub-accounts, CRM pipelines and automations, plus responsive sites and landing pages.</p><ul><li>CRM and pipeline setup</li><li>Automation workflows</li><li>Landing page builds</li></ul></div>
+<div class="panel"><div class="viz v-soc" aria-hidden="true"><div class="art"><i class="c1"></i><i class="c2"></i><i class="c3"></i></div><div class="side"><s></s><s></s><s class="sh"></s><div class="lk"><span class="hrt"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><b class="likes"></b></div></div><span class="fly" style="--f:0"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span class="fly" style="--f:1"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span class="fly" style="--f:2"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span></div><h3>Social and design</h3><p>Content planning, scheduling and engagement, with brand graphics and short-form video.</p><ul><li>Facebook and Instagram</li><li>Logos and brand kits</li><li>Video editing</li></ul></div>
 </div></div></section>
 
 <section class="band" id="portfolio"><div class="wrap">
