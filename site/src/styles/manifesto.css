@@ -1,0 +1,44 @@
+.mf {
+  position: relative; z-index: 2; background: var(--paper);
+  border-radius: clamp(24px, 4vw, 56px) clamp(24px, 4vw, 56px) 0 0;
+  box-shadow: 0 -40px 80px -40px rgba(1,45,25,.45);
+}
+.mf__intro { padding-bottom: clamp(30px, 4vw, 60px); }
+.mf__text {
+  font: 800 clamp(34px, 5.4vw, 96px)/.98 var(--sans);
+  letter-spacing: -.045em; max-width: 15.5em; text-wrap: pretty;
+}
+.mf__text .w { color: var(--ghost); }
+
+.mf__stage { position: relative; height: 100vh; height: 100svh; overflow: clip; background: var(--paper); }
+.mf__big {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  font: 900 clamp(70px, 14vw, 250px)/.82 var(--display); text-transform: uppercase; color: var(--ink);
+  transform-origin: center; will-change: transform, opacity;
+}
+.mf__big span:nth-child(2) { color: var(--accent); }
+.mf__card {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  border-radius: 8px; overflow: hidden; will-change: transform;
+  backface-visibility: hidden; contain: layout paint; background: var(--chalk);
+  box-shadow: 0 30px 60px -28px rgba(1,45,25,.55);
+}
+
+.mo { background: var(--paper); text-align: center; padding-top: clamp(60px, 8vw, 120px); }
+.mo__lines { font: 900 clamp(38px, 11.4vw, 216px)/.86 var(--display); text-transform: uppercase; letter-spacing: -.005em; }
+.mo__line { display: flex; justify-content: center; align-items: center; gap: .16em; white-space: nowrap; }
+.mo__mask { display: inline-block; overflow: hidden; padding-top: .05em; }
+.mo__word { display: inline-block; }
+.mo__pill {
+  display: inline-block; height: .72em; width: 0; border-radius: 999px; overflow: hidden;
+  flex: none; transform-origin: center; align-self: center;
+}
+.mo__line:nth-child(2) .mo__word { color: var(--accent); }
+.mo__line:nth-child(4) .mo__word { color: var(--clay); }
+.mo__cap {
+  max-width: 34ch; margin: clamp(40px, 5vw, 72px) auto 0;
+  font: 500 clamp(17px, 1.5vw, 21px)/1.45 var(--sans); color: var(--mute);
+}
+
+.mf__card .media { backface-visibility: hidden; }
+.mf__shade { position: absolute; inset: 0; background: var(--ink); opacity: 0; pointer-events: none; }
