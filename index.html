@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Charlito Rebuyas Portfolio</title>
 <meta name="claude:search" content="A personal portfolio website for a digital marketing assistant covering SEO, Google Ads, Meta Ads, GoHighLevel and web design, with portfolio samples, work experience, a certificate, skills, education, a contact form and a playable gallery of animated animal YouTube Shorts. Bold mustard-yellow poster style with illustrated phone-shaped video cards of an octopus, a lyrebird and a dung beetle. Also a resume site, CV page or freelancer portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -345,7 +346,7 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbShow(li+1);else if(e.key==='ArrowLeft')lbShow(li-1)});
 const dlg=$('#dlg');let cur=0;
 const load=i=>{cur=(i+eps.length)%eps.length;const e=eps[cur],url='https://www.youtube.com/shorts/'+e.yt;
-$('#stage').innerHTML=`<a class="fb" href="${url}" target="_blank" rel="noopener">Watch this Short on YouTube</a><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${e.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+$('#stage').innerHTML=`<a class="fb" href="${url}" target="_blank" rel="noopener">Watch this Short on YouTube</a><iframe src="https://www.youtube.com/embed/${e.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${e.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 $('#pTag').textContent=e.n+' · '+e.tag;$('#pTitle').textContent=e.title;$('#pYT').href=url;
 $('#pCaps').innerHTML=e.caps.map(c=>`<li>${c}</li>`).join('')};
 const open=i=>{load(i);if(!dlg.open)dlg.showModal()};
