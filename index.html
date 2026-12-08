@@ -78,7 +78,6 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:980px;margin:0 auto}
 .phone{position:relative;aspect-ratio:9/16;border-radius:clamp(14px,2.4vw,30px);border:clamp(4px,.7vw,8px) solid var(--ink);overflow:hidden;background:#000;box-shadow:0 20px 44px rgba(15,27,51,.22);cursor:pointer;padding:0;display:block;width:100%;color:#fff;text-align:left}
-.phone:nth-child(2){transform:translateY(-18px)}
 .phone>svg{position:absolute;inset:0;width:100%;height:100%}
 .phone .ep{position:absolute;top:10px;left:10px;font:700 13px "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px}
 .phone .cap{position:absolute;left:8%;right:8%;bottom:14%;font:700 clamp(13px,1.6vw,19px)/1.2 "Plus Jakarta Sans",sans-serif;text-align:center;text-shadow:0 2px 0 #000,0 0 6px #000}
@@ -184,17 +183,50 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 .sample{font-size:13px;color:var(--soft)}
 @media(max-width:720px){.jobs li{grid-template-columns:minmax(0,1fr)}.cert{grid-template-columns:minmax(0,1fr)}.hero-top .acts{justify-content:flex-start}}
 @media(max-width:720px){.hero-top,.about,.contact{grid-template-columns:minmax(0,1fr)}.player{grid-template-columns:minmax(0,1fr);justify-items:center;padding:16px}.player .phone{width:min(250px,calc(52vh*9/16))}.info{width:100%}}
-@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal.sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .lbl{padding:6px 8px;font-size:12px}.gal .lbl span{display:none}.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 10px 24px rgba(15,27,51,.2)}.phone:nth-child(2){transform:translateY(-8px)}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
+@media(max-width:600px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal.sq{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gal .lbl{padding:6px 8px;font-size:12px}.gal .lbl span{display:none}.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 10px 24px rgba(15,27,51,.2)}.phones .phone:nth-child(2){--ty:-8px}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.phone:hover .play{scale:1}}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+nav ul a{position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .25s}
+nav ul a:hover{text-decoration:none}
+nav ul a:hover::after,nav ul a.on::after{transform:scaleX(1)}
+nav ul a.on{font-weight:700}
+.menu{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.menu svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.menu .x2{display:none}
+nav.open .menu .x1{display:none}
+nav.open .menu .x2{display:block}
+#top-btn{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#0f1b33;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px rgba(15,27,51,.25);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:15}
+#top-btn.show{opacity:1;transform:none;pointer-events:auto}
+#top-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rot{color:var(--acct);white-space:nowrap}
+.rot::after{content:"";display:inline-block;width:2px;height:1em;margin-left:3px;vertical-align:-2px;background:var(--acc);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.js .rv{opacity:0;translate:0 26px;transition:opacity .7s ease,translate .7s ease,transform .25s ease,box-shadow .25s,border-color .25s}
+.js .rv.in{opacity:1;translate:0 0}
+.phone{transform:translateY(var(--ty,0px)) perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .3s ease,box-shadow .3s,opacity .7s ease,translate .7s ease}
+.phones .phone:nth-child(2){--ty:-18px}
+.phones .phone:hover{box-shadow:0 28px 60px rgba(15,27,51,.32)}
+.player .phone{--ty:0px}
+.panel{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.panel::before{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 24%,transparent),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.panel:hover::before{opacity:1}
+.panel:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 14px 30px rgba(15,27,51,.10)}
+.panel>*{position:relative}
+@media(max-width:720px){.menu{display:grid}nav ul{display:none;width:100%;flex-direction:column;gap:0;padding:6px 0 2px}nav.open ul{display:flex}nav ul li+li{border-top:1px solid var(--line)}nav ul a{padding:13px 0;width:100%;font-size:17px}nav ul a::after{display:none}nav ul a.on{color:var(--acct)}}
+@media(max-width:600px){.phones .phone:nth-child(2){--ty:-8px}#top-btn{right:14px;bottom:14px}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:0 0;transition:none}.phone,.panel{transition:none}.panel:hover{transform:none}.rot::after{animation:none}#prog{display:none}}
 </style>
 </head>
 <body>
+<div id="prog" aria-hidden="true"></div>
 <nav><div class="wrap"><a class="logo" href="#top">Charlito Rebuyas</a>
-<ul><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#experience">Experience</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
+<button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlist"><svg class="x1" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+<ul id="navlist"><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#experience">Experience</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div></nav>
 
 <header class="band" id="top"><div class="wrap">
 <div class="hero-top">
-<div><p class="hi">Hi, I'm Charlito.</p><h1>I help businesses get found online.</h1><p class="lead">SEO, Google Ads, Meta Ads, GoHighLevel and creative design, from keyword research to the landing page.</p></div>
+<div><p class="hi">Hi, I'm Charlito, your <span class="rot" id="rot">digital marketing assistant</span></p><h1>I help businesses get found online.</h1><p class="lead">SEO, Google Ads, Meta Ads, GoHighLevel and creative design, from keyword research to the landing page.</p></div>
 <div class="acts"><a class="btn" href="#contact">Work with me</a><a class="btn ghost" href="#portfolio">See my portfolio</a></div>
 </div>
 <div class="phones" id="heroPhones"></div>
@@ -250,7 +282,7 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 <p>I hold a Bachelor of Science in Computer Engineering from Western Leyte College (2024). My thesis was Project MARS: Modern Agriculture Revolutionizing System. I bring attention to detail, creativity and a willingness to learn to every client.</p></div></div>
 <div><h3 style="margin-bottom:14px">Skills</h3>
 <ul class="kit" id="skills"></ul>
-<div class="facts"><div><strong>4</strong>roles since 2024</div><div><strong>2024</strong>Bachelor of Science in Computer Engineering</div><div><strong id="epCount">3</strong>Shorts animated</div></div></div>
+<div class="facts"><div><strong data-count="4">4</strong>roles since 2024</div><div><strong>2024</strong>Bachelor of Science in Computer Engineering</div><div><strong id="epCount">3</strong>Shorts animated</div></div></div>
 </div></section>
 
 <section class="band ink" id="contact"><div class="wrap contact">
@@ -284,6 +316,8 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 </div></div></section>
 
 <footer class="ink"><div class="wrap"><span>Charlito Rebuyas · Digital Marketing Assistant</span><span>charlitorebuyasseo@gmail.com</span><a href="#top">Back to top</a></div></footer>
+
+<button id="top-btn" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 
 <dialog id="lb" aria-label="Image viewer"><div class="lbx">
 <img id="lbImg" alt="">
@@ -401,6 +435,35 @@ body:JSON.stringify({access_key:W3F_KEY,subject:`New portfolio enquiry: ${type} 
 $('#another').onclick=()=>{$('#ok').style.display='none';form.style.display='grid'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the text to copy'}};
 $('#again').onclick=()=>{sent.style.display='none';form.style.display='grid';$('#copy').textContent='Copy message'};
+document.documentElement.classList.add('js');
+const uxRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const uxProg=$('#prog'),uxTop=$('#top-btn');
+const uxScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;uxProg.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`;uxTop.classList.toggle('show',scrollY>700)};
+addEventListener('scroll',uxScroll,{passive:true});uxScroll();
+uxTop.onclick=()=>scrollTo({top:0,behavior:uxRM?'auto':'smooth'});
+const uxNav=document.querySelector('nav'),uxMenu=uxNav.querySelector('.menu');
+const uxSetMenu=o=>{uxNav.classList.toggle('open',o);uxMenu.setAttribute('aria-expanded',o);uxMenu.setAttribute('aria-label',o?'Close menu':'Open menu')};
+uxMenu.onclick=()=>uxSetMenu(!uxNav.classList.contains('open'));
+const uxLinks=[...uxNav.querySelectorAll('ul a')];
+uxLinks.forEach(a=>a.addEventListener('click',()=>uxSetMenu(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')uxSetMenu(false)});
+const uxSpy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)uxLinks.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px'});
+['#top',...uxLinks.map(a=>a.getAttribute('href'))].map(h=>document.querySelector(h)).filter(Boolean).forEach(sec=>uxSpy.observe(sec));
+const uxRot=$('#rot'),uxRoles=['SEO assistant','Google Ads manager','Meta Ads manager','GoHighLevel builder','web designer','graphic designer','video creator'];
+if(uxRot&&!uxRM){let ri=0,ci=uxRoles[0].length,del=true;uxRot.textContent=uxRoles[0];uxRot.parentNode.setAttribute('aria-label',"Hi, I'm Charlito, your digital marketing assistant");uxRot.setAttribute('aria-hidden','true');
+const uxType=()=>{if(del){ci--;uxRot.textContent=uxRoles[ri].slice(0,ci);if(ci===0){del=false;ri=(ri+1)%uxRoles.length;setTimeout(uxType,300)}else setTimeout(uxType,38)}else{ci++;uxRot.textContent=uxRoles[ri].slice(0,ci);if(ci===uxRoles[ri].length){del=true;setTimeout(uxType,1900)}else setTimeout(uxType,70)}};
+setTimeout(uxType,2400)}
+if(!uxRM&&'IntersectionObserver' in window){
+const uxRev=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');uxRev.unobserve(el);setTimeout(()=>{el.style.transitionDelay=''},1400)})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('#heroPhones .phone,.head,section>.wrap>h2,.svc .panel,.tabs,.tp,.jobs>li,.cert,#work-list .item,.about>div,.contact>div').forEach(el=>{
+const sib=el.matches('#heroPhones .phone,.svc .panel,#work-list .item')?[...el.parentNode.children].indexOf(el):0;
+el.classList.add('rv');if(sib)el.style.transitionDelay=(sib*110)+'ms';uxRev.observe(el)})}
+$('#epCount').dataset.count=eps.length;
+const uxCnt=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;uxCnt.unobserve(e.target);const el=e.target,end=+el.dataset.count;if(uxRM){el.textContent=end;return}const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300);el.textContent=Math.round(end*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el=>uxCnt.observe(el));
+if(!uxRM&&matchMedia('(hover: hover)').matches){
+document.querySelectorAll('#heroPhones .phone').forEach(ph=>{ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--ry',(x*18).toFixed(2)+'deg');ph.style.setProperty('--rx',(-y*18).toFixed(2)+'deg')});ph.addEventListener('pointerleave',()=>{ph.style.setProperty('--ry','0deg');ph.style.setProperty('--rx','0deg')})});
+document.querySelectorAll('.panel').forEach(pa=>pa.addEventListener('pointermove',e=>{const r=pa.getBoundingClientRect();pa.style.setProperty('--mx',(e.clientX-r.left)+'px');pa.style.setProperty('--my',(e.clientY-r.top)+'px')}))}
 }
 </script>
 </body>
