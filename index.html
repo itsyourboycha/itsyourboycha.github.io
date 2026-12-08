@@ -79,6 +79,8 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .phone:hover .play{scale:1.08}
 .note{font-size:13px;color:var(--soft);margin-top:28px;text-align:center}
 .ink{background:var(--ink);color:var(--bg)}
+.btn.yt{background:#ff0033;border-color:#ff0033;color:#fff}
+.btn.yt svg{width:22px;height:22px}
 .ink .head p,.ink .soft{color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:36px}
 .head p{color:var(--soft)}
@@ -151,14 +153,13 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 .player{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;background:var(--bg);border-radius:24px;padding:24px;align-items:start}
 .player .phone{width:min(330px,calc(68vh*9/16));box-shadow:none;cursor:default}
 .player .phone:nth-child(2){transform:none}
-.bar{position:absolute;left:10px;right:10px;top:8px;display:flex;gap:4px}
-.bar i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.35);overflow:hidden}
-.bar i b{display:block;height:100%;width:0;background:#fff}
 .player .ep{top:22px}
 .info h3{font-size:clamp(24px,3vw,32px);margin:6px 0 14px}
-.caps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:6px}
-.caps li{padding:8px 12px;border-radius:10px;cursor:pointer;color:var(--soft)}
-.caps li.on{background:var(--ink);color:var(--bg)}
+.kf{font-weight:700;margin-bottom:8px}
+.caps{margin:0 0 22px;padding-left:20px;display:grid;gap:6px;color:var(--soft)}
+#stage{background:#000}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:1}
+#stage .fb{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:700;padding:20px;text-align:center}
 .ctl{display:flex;flex-wrap:wrap;gap:8px}
 .x{position:absolute;right:12px;top:12px}
 .sample{font-size:13px;color:var(--soft)}
@@ -219,7 +220,7 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 
 <section class="band ink" id="work"><div class="wrap">
 <div class="head"><div><h2>Creative work: Faceless Shorts</h2><p class="soft" style="margin-top:10px">A YouTube Shorts series I script, voice and animate myself: one animal, one surprising fact, under a minute.</p></div>
-<div class="chips" id="chips" role="group" aria-label="Filter by habitat"></div></div>
+<div class="acts" style="align-items:center"><div class="chips" id="chips" role="group" aria-label="Filter by habitat"></div><a class="btn yt" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z" fill="#fff"/><path d="m9.8 15.1 5.8-3.1-5.8-3.1z" fill="#ff0033"/></svg>Visit my channel</a></div></div>
 <div class="work" id="work-list"></div>
 <p class="empty" id="empty">No episodes in this group yet.</p>
 </div></section>
@@ -265,9 +266,9 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 <dialog id="dlg" aria-label="Short player"><div class="player" style="position:relative">
 <div class="phone" id="stage"></div>
 <div class="info"><span class="tag" id="pTag" style="color:var(--acc);font-weight:700"></span><h3 id="pTitle"></h3>
-<ol class="caps" id="pCaps"></ol>
-<div class="ctl"><button class="btn" id="pPlay" type="button">Pause</button><button class="btn ghost" id="pPrev" type="button">Previous</button><button class="btn ghost" id="pNext" type="button">Next</button></div>
-<p class="sample" style="margin-top:14px">Arrow keys switch episodes, Space plays or pauses, Esc closes.</p></div>
+<p class="kf">Key facts</p><ul class="caps" id="pCaps"></ul>
+<div class="ctl"><a class="btn" id="pYT" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn ghost" id="pPrev" type="button">Previous</button><button class="btn ghost" id="pNext" type="button">Next</button></div>
+<p class="sample" style="margin-top:14px">From my channel <a href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Animal Facts Kiddo</a>. Arrow keys switch episodes, Esc closes.</p></div>
 <button class="btn ghost x" id="pClose" type="button" aria-label="Close player">Close</button>
 </div></dialog>
 
@@ -289,9 +290,9 @@ for(let i=0;i<12;i++)d+=`<circle cx="${62+r()*40}" cy="${222+r()*40}" r="${2+r()
 return `<svg viewBox="0 0 180 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="180" height="320" fill="#0d1430"/><ellipse cx="90" cy="110" rx="34" ry="160" transform="rotate(38 90 110)" fill="#9fb4ff" opacity=".13"/><ellipse cx="90" cy="110" rx="14" ry="140" transform="rotate(38 90 110)" fill="#e6ecff" opacity=".12"/>${s}<path d="M0 262 Q90 240 180 266 V320 H0Z" fill="#c58a3e"/><path d="M0 284 Q100 270 180 290 V320 H0Z" fill="#a46f2c"/><ellipse cx="88" cy="280" rx="44" ry="6" fill="#000" opacity=".25"/><circle cx="82" cy="242" r="38" fill="#6b4423"/><path d="M82 204 A38 38 0 0 1 82 280 A24 38 0 0 0 82 204Z" fill="#3e2611" opacity=".6"/>${d}<circle cx="70" cy="226" r="9" fill="#fff" opacity=".12"/><g stroke="#111" stroke-width="3" stroke-linecap="round"><line x1="128" y1="246" x2="116" y2="232"/><line x1="134" y1="258" x2="148" y2="280"/><line x1="124" y1="262" x2="130" y2="282"/><line x1="140" y1="250" x2="158" y2="278"/></g><ellipse cx="134" cy="250" rx="22" ry="13" transform="rotate(-50 134 250)" fill="#1b1b1b"/><ellipse cx="129" cy="244" rx="7" ry="4" transform="rotate(-50 129 244)" fill="#7d8cff" opacity=".45"/><circle cx="148" cy="268" r="7" fill="#262626"/></svg>`};
 
 const eps=[
-{id:'octopus',n:'Ep 01',tag:'Ocean',title:'The octopus has three hearts',sum:'Why one animal needs three hearts, and why its blood runs blue.',art:octo,caps:['An octopus has three hearts.','Two pump blood through the gills. One feeds the body.','Its blood is blue, thanks to copper-based haemocyanin.','When it swims, the main heart stops beating.']},
-{id:'lyrebird',n:'Ep 02',tag:'Birds',title:'The bird that copies chainsaws',sum:"Australia's superb lyrebird can mimic almost any sound it hears.",art:lyre,caps:["Meet the superb lyrebird of Australia.",'Males copy almost any sound they hear.','Other birds, camera shutters, even chainsaws.','All to impress a mate from a cleared mound of earth.']},
-{id:'beetle',n:'Ep 03',tag:'Insects',title:'Steering by the Milky Way',sum:'A dung beetle rolls its ball home using the light of our galaxy.',art:beetle,caps:['This beetle rolls dung into a ball.','Then pushes it away in a dead-straight line.','On moonless nights, it steers by the Milky Way.','The first animal shown to navigate by the galaxy.']}];
+{id:'octopus',yt:'WiTj5THUR2s',n:'Ep 01',tag:'Ocean',title:'Why octopuses have 3 hearts and blue blood',sum:'Why one animal needs three hearts, and why its blood runs blue.',art:octo,caps:['An octopus has three hearts.','Two pump blood through the gills. One feeds the body.','Its blood is blue, thanks to copper-based haemocyanin.','When it swims, the main heart stops beating.']},
+{id:'lyrebird',yt:'2kTXkWaqj2w',n:'Ep 02',tag:'Birds',title:'Which bird can sound like a whole forest?',sum:"Australia's superb lyrebird can mimic almost any sound it hears.",art:lyre,caps:["Meet the superb lyrebird of Australia.",'Males copy almost any sound they hear.','Other birds, camera shutters, even chainsaws.','All to impress a mate from a cleared mound of earth.']},
+{id:'beetle',yt:'p5qCm-IyBgg',n:'Ep 03',tag:'Insects',title:'The beetle that steers by the Milky Way',sum:'A dung beetle rolls its ball home using the light of our galaxy.',art:beetle,caps:['This beetle rolls dung into a ball.','Then pushes it away in a dead-straight line.','On moonless nights, it steers by the Milky Way.','The first animal shown to navigate by the galaxy.']}];
 
 const $=s=>document.querySelector(s);
 const card=(e,i)=>`<button class="phone" type="button" data-i="${i}" aria-label="Play ${e.n}: ${e.title}">${e.art()}<span class="ep">${e.n}</span><span class="play"></span><span class="cap">${e.caps[0]}</span></button>`;
@@ -342,31 +343,19 @@ $('#lbNext').onclick=()=>lbShow(li+1);
 $('#lbClose').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbShow(li+1);else if(e.key==='ArrowLeft')lbShow(li-1)});
-const dlg=$('#dlg'),SEG=2800;
-let cur=0,t0=0,el=0,playing=false,timer=0;
-const bars=()=>[...$('#stage').querySelectorAll('.bar b')];
-const show=()=>{const e=eps[cur],n=e.caps.length,c=Math.min(n-1,Math.floor(el/SEG));
-bars().forEach((b,i)=>b.style.width=(i<c?100:i>c?0:(el-c*SEG)/SEG*100)+'%');
-$('#stage .cap').textContent=e.caps[c];
-[...$('#pCaps').children].forEach((li,i)=>li.classList.toggle('on',i===c));
-if(el>=n*SEG){playing=false;el=n*SEG;$('#pPlay').textContent='Replay'}};
-const tick=()=>{if(playing){el=Date.now()-t0;show()}};
-const play=on=>{playing=on;if(on){if(el>=eps[cur].caps.length*SEG)el=0;t0=Date.now()-el}$('#pPlay').textContent=on?'Pause':'Play'};
-const load=i=>{cur=(i+eps.length)%eps.length;const e=eps[cur];el=0;
-$('#stage').innerHTML=`${e.art()}<div class="bar">${e.caps.map(()=>'<i><b></b></i>').join('')}</div><span class="ep">${e.n}</span><span class="cap"></span>`;
-$('#pTag').textContent=e.n+' · '+e.tag;$('#pTitle').textContent=e.title;
-$('#pCaps').innerHTML=e.caps.map((c,j)=>`<li data-c="${j}">${c}</li>`).join('');
-play(!matchMedia('(prefers-reduced-motion: reduce)').matches);show()};
-const open=i=>{load(i);if(!dlg.open)dlg.showModal();clearInterval(timer);timer=setInterval(tick,80)};
+const dlg=$('#dlg');let cur=0;
+const load=i=>{cur=(i+eps.length)%eps.length;const e=eps[cur],url='https://www.youtube.com/shorts/'+e.yt;
+$('#stage').innerHTML=`<a class="fb" href="${url}" target="_blank" rel="noopener">Watch this Short on YouTube</a><iframe src="https://www.youtube-nocookie.com/embed/${e.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${e.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+$('#pTag').textContent=e.n+' · '+e.tag;$('#pTitle').textContent=e.title;$('#pYT').href=url;
+$('#pCaps').innerHTML=e.caps.map(c=>`<li>${c}</li>`).join('')};
+const open=i=>{load(i);if(!dlg.open)dlg.showModal()};
 document.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b&&!dlg.contains(b))open(+b.dataset.i)});
-$('#pCaps').addEventListener('click',ev=>{const li=ev.target.closest('[data-c]');if(!li)return;el=+li.dataset.c*SEG+1;t0=Date.now()-el;show()});
-$('#pPlay').onclick=()=>play(!playing);
 $('#pPrev').onclick=()=>load(cur-1);
 $('#pNext').onclick=()=>load(cur+1);
 $('#pClose').onclick=()=>dlg.close();
-dlg.addEventListener('close',()=>{clearInterval(timer);playing=false});
+dlg.addEventListener('close',()=>{$('#stage').innerHTML=''});
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
-dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')load(cur+1);else if(ev.key==='ArrowLeft')load(cur-1);else if(ev.key===' '&&ev.target.tagName!=='BUTTON'){ev.preventDefault();play(!playing)}});
+dlg.addEventListener('keydown',ev=>{if(ev.target.tagName==='IFRAME')return;if(ev.key==='ArrowRight')load(cur+1);else if(ev.key==='ArrowLeft')load(cur-1)});
 
 const form=$('#form'),sent=$('#sent');
 form.addEventListener('submit',ev=>{ev.preventDefault();
