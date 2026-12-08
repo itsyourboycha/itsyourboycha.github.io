@@ -13,10 +13,10 @@
 /* VOICE occasion: a creator's poster-like personal site, playful but tidy
    IDEA a wall of vertical Shorts, each one a little nature-documentary specimen plate
    PICTURE three illustrated phone screens (octopus, lyrebird, dung beetle) that open into a working player
-   COLOUR white and cool grey ground, deep navy ink and bands, one confident blue accent; each film keeps its own habitat colour
+   COLOUR white and cool grey ground, deep navy ink and bands, mustard-yellow accent; each film keeps its own habitat colour
    TYPE Plus Jakarta Sans 800 headings + 400/500 text
    LAYOUT laptop: name and intro across the top, three phones full width beneath; phone: title, phones in a row, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#0f1b33,#e8edf6);--soft:light-dark(#4b5870,#9eabc2);--card:light-dark(#f3f6fb,#111a2e);--line:light-dark(#d8dfeb,#26324d);--acc:light-dark(#2563eb,#6b9bff);--sea:#0e3b5c;--forest:#1e4f31;--night:#0d1430}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#0f1b33,#e8edf6);--soft:light-dark(#4b5870,#9eabc2);--card:light-dark(#f3f6fb,#111a2e);--line:light-dark(#d8dfeb,#26324d);--acc:#f3c13a;--acct:light-dark(#8a5d00,#f3c13a);--sea:#0e3b5c;--forest:#1e4f31;--night:#0d1430}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -35,8 +35,9 @@ nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
 nav ul a{text-decoration:none;font-weight:500;padding:8px 0;display:inline-block}
 nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:#0f1b33;font:700 16px "Plus Jakarta Sans",sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn:not(.ghost):hover{filter:brightness(1.05)}
 .btn:hover{transform:translateY(-1px)}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 #top{padding-top:clamp(40px,5vw,72px)}
@@ -46,7 +47,7 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .hero-top .lead{font-size:clamp(17px,1.5vw,19px);margin-top:18px;max-width:34em;color:var(--soft)}
 .hero-top .acts{justify-content:flex-end}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
-.tabs .chip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tabs .chip[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#0f1b33}
 .tp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
 .tp>p{max-width:44em;margin-bottom:8px}
 .grp h3{font-size:19px;margin:26px 0 12px}
@@ -76,10 +77,10 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .phone .ep{position:absolute;top:10px;left:10px;font:700 13px "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px}
 .phone .cap{position:absolute;left:8%;right:8%;bottom:14%;font:700 clamp(13px,1.6vw,19px)/1.2 "Plus Jakarta Sans",sans-serif;text-align:center;text-shadow:0 2px 0 #000,0 0 6px #000}
 .phone .play{position:absolute;left:50%;top:44%;width:clamp(40px,6vw,64px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.35)}
-.phone .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.phone .play::after{content:"";border-left:16px solid #0f1b33;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .phone:hover .play{scale:1.08}
 .note{font-size:13px;color:var(--soft);margin-top:28px;text-align:center}
-.ink{--bg:#eef2f9;--ink:light-dark(#0f1b33,#070c18);--line:#2b3a5a;--acc:#6b9bff;background:var(--ink);color:var(--bg)}
+.ink{--bg:#eef2f9;--ink:light-dark(#0f1b33,#070c18);--line:#2b3a5a;--acc:#f3c13a;--acct:#f3c13a;background:var(--ink);color:var(--bg)}
 .btn.yt{background:#ff0033;border-color:#ff0033;color:#fff}
 .btn.yt svg{width:22px;height:22px}
 .ink .head p,.ink .soft{color:color-mix(in srgb,var(--bg) 75%,transparent)}
@@ -90,15 +91,15 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .alt .kit li{border-color:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:500 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0f1b33}
 .work{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:24px}
 .item{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:start;padding:16px;border:2px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:18px}
 .item .phone{border-width:4px;border-color:var(--bg);box-shadow:none;border-radius:16px}
 .item .phone .cap,.item .phone .ep{display:none}
 .item h3{margin:4px 0 8px}
-.item .tag{font-size:14px;font-weight:700;color:var(--acc)}
+.item .tag{font-size:14px;font-weight:700;color:var(--acct)}
 .item p{margin-bottom:12px}
-.item .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:40px;padding:0 16px;font-size:15px}
+.item .btn{min-height:40px;padding:0 16px;font-size:15px}
 .empty{padding:24px;border:2px dashed currentColor;border-radius:18px;display:none}
 .jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
 .jobs li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
@@ -132,11 +133,16 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .cl li{display:flex;align-items:center;gap:14px}
 .cl a{font-weight:500;overflow-wrap:anywhere;text-decoration:none}
 .cl a:hover{text-decoration:underline;text-underline-offset:3px}
-.ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.ic{width:44px;height:44px;flex:none;border-radius:50%;background:var(--acc);display:grid;place-items:center}
 .ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ic.wa{background:#25d366}
 .ic.wa svg{stroke:#fff}
 .ic.wa .h{fill:#fff;stroke:none}
+.soc{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.soc a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--bg);border:1px solid var(--line);background:rgba(255,255,255,.06);transition:background .15s,color .15s}
+.soc a:hover,.soc a:focus-visible{background:var(--acc);border-color:var(--acc);color:#0f1b33}
+.soc svg{width:20px;height:20px;fill:currentColor}
+.soc svg.s{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .contact .lead{font-size:18px;margin:16px 0 20px;opacity:.85}
 form{display:grid;gap:14px}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -146,7 +152,7 @@ textarea{min-height:130px;resize:vertical}
 .err{color:#ff6b6b;font-size:14px;font-weight:500;min-height:1em}
 .sent{display:none;background:color-mix(in srgb,var(--bg) 10%,var(--ink));border:2px solid var(--acc);border-radius:16px;padding:20px}
 .sent pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.25);padding:14px;border-radius:10px;margin:12px 0}
-.contact .btn.light{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+
 footer{border-top:2px solid color-mix(in srgb,var(--bg) 25%,transparent);padding:24px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:14px}
 dialog{border:0;padding:0;background:transparent;max-width:min(960px,94vw);width:100%;color:var(--ink)}
@@ -241,7 +247,13 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 <li><span class="ic"><svg viewBox="0 0 24 24" role="img" aria-label="Email"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></span><a href="mailto:charlitorebuyasseo@gmail.com">charlitorebuyasseo@gmail.com</a></li>
 <li><span class="ic wa"><svg viewBox="0 0 24 24" role="img" aria-label="WhatsApp"><path d="M3.5 20.5 4.8 16A8.6 8.6 0 1 1 8 19.3Z"/><path class="h" d="M9.2 7.6c.3-.2.7-.2.9.1l1 1.6c.2.3.1.6-.1.8l-.6.6c.5 1.2 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.1l1.6 1c.3.2.3.6.1.9-.5.8-1.3 1.2-2.2 1-2.9-.7-5.2-3-5.9-5.9-.2-.9.2-1.7.9-2.3Z"/></svg></span><a href="https://wa.me/639462117886">+63 946 211 7886</a></li>
 </ul>
-<ul class="kit" style="margin-top:18px"><li><a href="https://www.linkedin.com/in/charlitorebuyas/">LinkedIn</a></li><li><a href="https://www.onlinejobs.ph/jobseekers/info/3581116">OnlineJobs.ph</a></li><li><a href="https://www.facebook.com/itsyourboychaa/">Facebook</a></li><li><a href="https://www.instagram.com/itsyourboycha/">Instagram</a></li><li><a href="https://x.com/Itsyourboychaa">X</a></li></ul></div>
+<ul class="soc">
+<li><a href="https://www.linkedin.com/in/charlitorebuyas/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a></li>
+<li><a href="https://www.onlinejobs.ph/jobseekers/info/3581116" target="_blank" rel="noopener" aria-label="OnlineJobs.ph" title="OnlineJobs.ph"><svg class="s" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></a></li>
+<li><a href="https://www.facebook.com/itsyourboychaa/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.6V6.7c0-.9.6-1.1 1-1.1h2.6V1.7H14c-4 0-4.9 3-4.9 4.9v2H6.8v4h2.3v10.1H14V12.6h3.3l.4-4Z"/></svg></a></li>
+<li><a href="https://www.instagram.com/itsyourboycha/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg class="s" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></li>
+<li><a href="https://x.com/Itsyourboychaa" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X"><svg viewBox="0 0 24 24"><path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.65l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12Z"/></svg></a></li>
+</ul></div>
 <div>
 <form id="form" novalidate>
 <div class="row2"><label for="f-name">Name<input id="f-name" name="name" autocomplete="name" required></label>
@@ -266,7 +278,7 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 
 <dialog id="dlg" aria-label="Short player"><div class="player" style="position:relative">
 <div class="phone" id="stage"></div>
-<div class="info"><span class="tag" id="pTag" style="color:var(--acc);font-weight:700"></span><h3 id="pTitle"></h3>
+<div class="info"><span class="tag" id="pTag" style="color:var(--acct);font-weight:700"></span><h3 id="pTitle"></h3>
 <p class="kf">Key facts</p><ul class="caps" id="pCaps"></ul>
 <div class="ctl"><a class="btn" id="pYT" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn ghost" id="pPrev" type="button">Previous</button><button class="btn ghost" id="pNext" type="button">Next</button></div>
 <p class="sample" style="margin-top:14px">From my channel <a href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Animal Facts Kiddo</a>. Arrow keys switch episodes, Esc closes.</p></div>
