@@ -13,10 +13,10 @@
 /* VOICE occasion: a creator's poster-like personal site, playful but tidy
    IDEA a wall of vertical Shorts, each one a little nature-documentary specimen plate
    PICTURE three illustrated phone screens (octopus, lyrebird, dung beetle) that open into a working player
-   COLOUR mustard ground, ink black, coral accent; each film keeps its own habitat colour
+   COLOUR white and cool grey ground, deep navy ink and bands, one confident blue accent; each film keeps its own habitat colour
    TYPE Plus Jakarta Sans 800 headings + 400/500 text
    LAYOUT laptop: name and intro across the top, three phones full width beneath; phone: title, phones in a row, buttons */
-:root{color-scheme:light dark;--bg:light-dark(#f3c13a,#17140b);--ink:light-dark(#16130a,#f6eed6);--soft:light-dark(#3d3418,#c9bd98);--card:light-dark(#fff8e4,#231e10);--line:light-dark(#16130a,#4a4026);--acc:#ff5240;--sea:#0e3b5c;--forest:#1e4f31;--night:#0d1430}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1120);--ink:light-dark(#0f1b33,#e8edf6);--soft:light-dark(#4b5870,#9eabc2);--card:light-dark(#f3f6fb,#111a2e);--line:light-dark(#d8dfeb,#26324d);--acc:light-dark(#2563eb,#6b9bff);--sea:#0e3b5c;--forest:#1e4f31;--night:#0d1430}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,7 +29,7 @@ p{margin:0}
 a{color:inherit}
 .band{padding-block:clamp(56px,7vw,96px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line);padding:12px max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
 .logo{font:800 19px "Plus Jakarta Sans",sans-serif;text-decoration:none;margin-right:auto}
 nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
@@ -47,11 +47,11 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .hero-top .acts{justify-content:flex-end}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 8px}
 .tabs .chip[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.tp{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
+.tp{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
 .tp>p{max-width:44em;margin-bottom:8px}
 .grp h3{font-size:19px;margin:26px 0 12px}
 .gal{columns:3 220px;column-gap:14px}
-.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;break-inside:avoid}
+.gal button{display:block;width:100%;margin:0 0 14px;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:zoom-in;break-inside:avoid}
 .gal img{display:block;width:100%;height:auto}
 .gal button:hover img{opacity:.88}
 .sites{display:flex;flex-wrap:wrap;gap:10px}
@@ -66,11 +66,11 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .mehead{display:flex;align-items:center;gap:20px}
 .cert{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
 .cert button{padding:0;border:0;background:none;cursor:zoom-in;display:block}
-.cert img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:8px 8px 0 var(--ink)}
+.cert img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 14px 34px rgba(15,27,51,.16)}
 .cert p{margin:10px 0 18px;max-width:34em}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,3vw,40px);max-width:980px;margin:0 auto}
-.phone{position:relative;aspect-ratio:9/16;border-radius:clamp(14px,2.4vw,30px);border:clamp(4px,.7vw,8px) solid var(--ink);overflow:hidden;background:#000;box-shadow:10px 10px 0 color-mix(in srgb,var(--ink) 85%,transparent);cursor:pointer;padding:0;display:block;width:100%;color:#fff;text-align:left}
+.phone{position:relative;aspect-ratio:9/16;border-radius:clamp(14px,2.4vw,30px);border:clamp(4px,.7vw,8px) solid var(--ink);overflow:hidden;background:#000;box-shadow:0 20px 44px rgba(15,27,51,.22);cursor:pointer;padding:0;display:block;width:100%;color:#fff;text-align:left}
 .phone:nth-child(2){transform:translateY(-18px)}
 .phone>svg{position:absolute;inset:0;width:100%;height:100%}
 .phone .ep{position:absolute;top:10px;left:10px;font:700 13px "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.55);padding:3px 9px;border-radius:999px}
@@ -79,14 +79,14 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .phone .play::after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
 .phone:hover .play{scale:1.08}
 .note{font-size:13px;color:var(--soft);margin-top:28px;text-align:center}
-.ink{background:var(--ink);color:var(--bg)}
+.ink{--bg:#eef2f9;--ink:light-dark(#0f1b33,#070c18);--line:#2b3a5a;--acc:#6b9bff;background:var(--ink);color:var(--bg)}
 .btn.yt{background:#ff0033;border-color:#ff0033;color:#fff}
 .btn.yt svg{width:22px;height:22px}
 .ink .head p,.ink .soft{color:color-mix(in srgb,var(--bg) 75%,transparent)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:36px}
 .head p{color:var(--soft)}
 .alt{background:var(--card)}
-.alt .panel,.alt .tp{background:light-dark(#fff,#2a2414)}
+.alt .panel,.alt .tp{background:light-dark(#fff,#16213a)}
 .alt .kit li{border-color:var(--line)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid currentColor;background:transparent;color:inherit;font:500 15px "Plus Jakarta Sans",sans-serif;cursor:pointer}
@@ -101,7 +101,7 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .item .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);min-height:40px;padding:0 16px;font-size:15px}
 .empty{padding:24px;border:2px dashed currentColor;border-radius:18px;display:none}
 .jobs{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.jobs li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:2px solid var(--line)}
+.jobs li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:8px 40px;padding:28px 0;border-top:1px solid var(--line)}
 .jobs li:last-child{border-bottom:2px solid var(--line)}
 .when{font-weight:600;white-space:nowrap;color:var(--soft);padding-top:2px}
 .jobs h3{margin-bottom:4px}
@@ -110,7 +110,7 @@ h1{font-size:clamp(36px,5vw,60px);max-width:13em}
 .jobs ul li{display:list-item;padding:0;border:0;margin-bottom:6px;font-size:15.5px}
 .jobs ul li:last-child{border:0}
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px;margin-top:36px}
-.panel{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
 .panel p{font-size:15.5px;color:var(--soft)}
 .panel li{font-size:15px}
 .panel h3{margin-bottom:10px}
@@ -143,7 +143,7 @@ form{display:grid;gap:14px}
 label{display:grid;gap:6px;font-weight:700;font-size:15px}
 input,select,textarea{font:16px "Plus Jakarta Sans",sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--bg);background:color-mix(in srgb,var(--bg) 8%,var(--ink));color:var(--bg);width:100%}
 textarea{min-height:130px;resize:vertical}
-.err{color:var(--acc);font-size:14px;font-weight:500;min-height:1em}
+.err{color:#ff6b6b;font-size:14px;font-weight:500;min-height:1em}
 .sent{display:none;background:color-mix(in srgb,var(--bg) 10%,var(--ink));border:2px solid var(--acc);border-radius:16px;padding:20px}
 .sent pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.5 "Plus Jakarta Sans",sans-serif;background:rgba(0,0,0,.25);padding:14px;border-radius:10px;margin:12px 0}
 .contact .btn.light{background:var(--bg);color:var(--ink);border-color:var(--bg)}
@@ -166,7 +166,7 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 .sample{font-size:13px;color:var(--soft)}
 @media(max-width:720px){.jobs li{grid-template-columns:minmax(0,1fr)}.cert{grid-template-columns:minmax(0,1fr)}.hero-top .acts{justify-content:flex-start}}
 @media(max-width:720px){.hero-top,.about,.contact{grid-template-columns:minmax(0,1fr)}.player{grid-template-columns:minmax(0,1fr);justify-items:center;padding:16px}.player .phone{width:min(250px,calc(52vh*9/16))}.info{width:100%}}
-@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:5px 5px 0 var(--ink)}.phone:nth-child(2){transform:translateY(-8px)}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.phone{box-shadow:0 10px 24px rgba(15,27,51,.2)}.phone:nth-child(2){transform:translateY(-8px)}.phone .play::after{border-left-width:11px;border-top-width:7px;border-bottom-width:7px}.item{grid-template-columns:90px minmax(0,1fr)}nav ul{gap:2px 14px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}.phone:hover .play{scale:1}}
 </style>
 </head>
