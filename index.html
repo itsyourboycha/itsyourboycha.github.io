@@ -383,6 +383,7 @@ dlg.addEventListener('close',()=>{$('#stage').innerHTML=''});
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',ev=>{if(ev.target.tagName==='IFRAME')return;if(ev.key==='ArrowRight')load(cur+1);else if(ev.key==='ArrowLeft')load(cur-1)});
 
+const W3F_KEY='65c8d7b0-fc52-4af1-9e8c-9fb7bc7bb347';
 const form=$('#form'),sent=$('#sent');
 form.addEventListener('submit',ev=>{ev.preventDefault();
 const n=$('#f-name').value.trim(),m=$('#f-email').value.trim(),msg=$('#f-msg').value.trim();
@@ -392,8 +393,8 @@ const type=$('#f-type').value,btn=$('#send');
 $('#out').textContent=`To: charlitorebuyasseo@gmail.com\nSubject: ${type} enquiry from ${n}\n\n${msg}\n\n${n}\n${m}`;
 if($('#f-hp').value){form.style.display='none';$('#ok').style.display='block';return}
 btn.disabled=true;btn.textContent='Sending…';
-fetch('https://formsubmit.co/ajax/charlitorebuyasseo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-body:JSON.stringify({name:n,email:m,'project type':type,message:msg,_subject:`New portfolio enquiry: ${type} from ${n}`,_replyto:m,_template:'table'})})
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({access_key:W3F_KEY,subject:`New portfolio enquiry: ${type} from ${n}`,from_name:'Charlito Rebuyas Portfolio',name:n,email:m,replyto:m,'project type':type,message:msg,botcheck:''})})
 .then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw new Error(d.message||'Not sent');form.style.display='none';$('#ok').style.display='block';form.reset()})
 .catch(()=>{form.style.display='none';sent.style.display='block'})
 .finally(()=>{btn.disabled=false;btn.textContent='Send message'})});
