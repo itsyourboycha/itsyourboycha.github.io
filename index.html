@@ -270,11 +270,15 @@ dialog::backdrop{background:rgba(10,8,2,.82)}
 <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label></div>
 <label for="f-type">Project type<select id="f-type" name="type"><option>SEO</option><option>Google or Meta Ads</option><option>GoHighLevel setup</option><option>Website or landing page</option><option>Social media and design</option><option>Video or Shorts</option><option>Something else</option></select></label>
 <label for="f-msg">Message<textarea id="f-msg" name="msg" required placeholder="What does your business need help with, and by when?"></textarea></label>
+<input type="text" name="_honey" id="f-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 <p class="err" id="err" role="alert"></p>
-<div><button class="btn light" type="submit">Prepare message</button></div>
+<div><button class="btn light" type="submit" id="send">Send message</button></div>
 </form>
-<div class="sent" id="sent" aria-live="polite"><h3>Your message is ready</h3>
-<p style="margin-top:8px">This page can't send email by itself. Copy the text below and send it to charlitorebuyasseo@gmail.com or on WhatsApp.</p>
+<div class="sent" id="ok" aria-live="polite"><h3>Thanks, your message was sent</h3>
+<p style="margin-top:8px">I'll reply to you by email as soon as I can, usually within a day.</p>
+<div class="ctl" style="margin-top:14px"><button class="btn" id="another" type="button">Send another message</button></div></div>
+<div class="sent" id="sent" aria-live="polite"><h3>Your message couldn't be sent</h3>
+<p style="margin-top:8px">Something went wrong on the way. Copy the text below and send it to charlitorebuyasseo@gmail.com or on WhatsApp.</p>
 <pre id="out"></pre>
 <div class="ctl"><button class="btn light" id="copy" type="button">Copy message</button><button class="btn ghost" id="again" type="button" style="color:var(--bg);border-color:var(--bg)">Edit message</button></div></div>
 </div></div></section>
@@ -384,8 +388,16 @@ form.addEventListener('submit',ev=>{ev.preventDefault();
 const n=$('#f-name').value.trim(),m=$('#f-email').value.trim(),msg=$('#f-msg').value.trim();
 const bad=!n?'Please add your name.':!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?'Please add a valid email address.':msg.length<10?'Please tell me a little more about the project.':'';
 $('#err').textContent=bad;if(bad)return;
-$('#out').textContent=`To: charlitorebuyasseo@gmail.com\nSubject: ${$('#f-type').value} enquiry from ${n}\n\n${msg}\n\n${n}\n${m}`;
-form.style.display='none';sent.style.display='block'});
+const type=$('#f-type').value,btn=$('#send');
+$('#out').textContent=`To: charlitorebuyasseo@gmail.com\nSubject: ${type} enquiry from ${n}\n\n${msg}\n\n${n}\n${m}`;
+if($('#f-hp').value){form.style.display='none';$('#ok').style.display='block';return}
+btn.disabled=true;btn.textContent='Sending…';
+fetch('https://formsubmit.co/ajax/charlitorebuyasseo@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({name:n,email:m,'project type':type,message:msg,_subject:`New portfolio enquiry: ${type} from ${n}`,_replyto:m,_template:'table'})})
+.then(r=>r.json()).then(d=>{if(String(d.success)!=='true')throw new Error(d.message||'Not sent');form.style.display='none';$('#ok').style.display='block';form.reset()})
+.catch(()=>{form.style.display='none';sent.style.display='block'})
+.finally(()=>{btn.disabled=false;btn.textContent='Send message'})});
+$('#another').onclick=()=>{$('#ok').style.display='none';form.style.display='grid'};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').textContent);$('#copy').textContent='Copied'}catch(e){$('#copy').textContent='Select the text to copy'}};
 $('#again').onclick=()=>{sent.style.display='none';form.style.display='grid';$('#copy').textContent='Copy message'};
 }
