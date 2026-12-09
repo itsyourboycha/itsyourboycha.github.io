@@ -743,7 +743,7 @@ function liquidBar(host,items,icons,o){
 in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
   const FS=`#version 300 es
 precision highp float;
-uniform vec2 uRes,uSz;uniform float uDpr,uIn;uniform vec3 uB,uAcc;uniform vec4 uGeo;
+uniform vec2 uRes,uSz;uniform float uDpr,uIn,uVis;uniform vec3 uB,uAcc;uniform vec4 uGeo;
 out vec4 o;
 float sq(float x){return x*x;}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
@@ -755,7 +755,7 @@ vec2 bead(){return vec2(uB.x,uGeo.x-uGeo.w*(uGeo.y*.45+uGeo.z*uB.y));}
 float shape(vec2 p){
  float bar=sdBox(p-vec2(uSz.x*.5,uGeo.x),vec2(uSz.x*.5-uIn,uGeo.y),uGeo.y);
  vec2 q=p-bead();float sx=uB.z;q.x/=sx;q.y*=mix(1.,sx,.35);
- float bd=(length(q)-uGeo.z)*min(1.,1./mix(1.,sx,.35));
+ float bd=(length(q)-uGeo.z)*min(1.,1./mix(1.,sx,.35))+(1.-uVis)*400.;
  return smin(bar,bd,uGeo.y*.61);}
 vec3 bg(vec2 p,float S){
  vec3 c=vec3(.03,.045,.09);
@@ -801,7 +801,7 @@ void main(){
   const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
   gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const U={};['uRes','uSz','uDpr','uIn','uB','uAcc','uGeo'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  const U={};['uRes','uSz','uDpr','uIn','uVis','uB','uAcc','uGeo'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
   const ic=document.createElement('span');ic.className='lq-ic';ic.setAttribute('aria-hidden','true');
   host.classList.add('lq');host.prepend(cv);host.appendChild(ic);cv.style.top=o.top+'px';cv.style.height=o.h+'px';
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,ACC=[.95,.72,.16],IS=o.icon||26,
@@ -823,7 +823,7 @@ void main(){
     return{x:lerp(X(a),X(b),u),rise,sx:1+.55*Math.sin(Math.PI*k)*(Math.abs(b-a)>1?1.25:1),i:k<.5?a:b,k}};
   const draw=t=>{if(!W)return null;const s=state(t);lastX=s.x;gl.viewport(0,0,cv.width,cv.height);
     gl.uniform2f(U.uRes,cv.width,cv.height);gl.uniform2f(U.uSz,W,o.h);gl.uniform1f(U.uDpr,DPR());gl.uniform1f(U.uIn,o.inset);
-    gl.uniform3f(U.uB,s.x,s.rise,s.sx);const gw=clamp((s.rise-HID)/-HID);gl.uniform3f(U.uAcc,ACC[0]*gw,ACC[1]*gw,ACC[2]*gw);gl.uniform4f(U.uGeo,o.by,o.hh,o.r,o.dir);
+    gl.uniform3f(U.uB,s.x,s.rise,s.sx);const gw=clamp((s.rise-HID)/-HID);gl.uniform3f(U.uAcc,ACC[0]*gw,ACC[1]*gw,ACC[2]*gw);gl.uniform1f(U.uVis,gw);gl.uniform4f(U.uGeo,o.by,o.hh,o.r,o.dir);
     gl.drawArrays(gl.TRIANGLES,0,3);
     if(s.i!==icI){icI=s.i;ic.innerHTML=icI<0?'':`<svg viewBox="0 0 24 24">${icons[icI]||''}</svg>`}
     const a=clamp((s.rise-.45)/.55),cy=o.by-o.dir*(o.hh*.45+o.r*s.rise);
