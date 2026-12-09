@@ -250,21 +250,12 @@ nav.open .menu .x2{display:block}
 .phone>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .new{position:absolute;top:10px;right:10px;font:800 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.06em;background:var(--acc);color:#0f1b33;padding:4px 9px;border-radius:999px;animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent)}}
-.railbar{display:flex;align-items:center;gap:14px;margin-top:14px}
-.arw{width:46px;height:46px;flex:none;border-radius:50%;border:2px solid color-mix(in srgb,var(--bg) 35%,transparent);background:transparent;color:inherit;display:grid;place-items:center;cursor:pointer;transition:background .2s,border-color .2s,color .2s,opacity .2s}
-.arw svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.arw:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:#0f1b33}
-.arw:disabled{opacity:.3;cursor:default}
-.track{flex:1;height:4px;border-radius:4px;background:color-mix(in srgb,var(--bg) 18%,transparent);position:relative;overflow:hidden}
-.track span{position:absolute;top:0;bottom:0;left:0;border-radius:4px;background:var(--acc);transition:width .15s}
-.rcount{font-size:14px;font-weight:600;white-space:nowrap;color:color-mix(in srgb,var(--bg) 75%,transparent);min-width:7.5em;text-align:right}
-.railbar.solo{display:none}
 .phones.rolling,.work.rolling{scroll-snap-type:none}
 .hrail::before,.hrail::after{content:"";position:absolute;top:0;bottom:0;width:48px;z-index:2;pointer-events:none;opacity:0;transition:opacity .25s}
 .hrail::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
 .hrail::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
 .hrail.fl::before,.hrail.fr::after{opacity:1}
-@media(max-width:600px){.work{grid-auto-columns:68vw;gap:14px}.arw{width:42px;height:42px}.rcount{min-width:0}}
+@media(max-width:600px){.work{grid-auto-columns:68vw;gap:14px}}
 @media(prefers-reduced-motion:reduce){.new{animation:none}.work .item:hover{transform:none}}
 @property --lk{syntax:'<integer>';inherits:false;initial-value:120}
 .viz{position:relative;height:156px;border-radius:14px;background:#0f1b33;border:1px solid #26324d;margin:-8px -8px 20px;overflow:hidden;color:#e8edf6;font:600 11px/1.2 "Plus Jakarta Sans",sans-serif}
@@ -354,6 +345,13 @@ nav.open .menu .x2{display:block}
 .peek img{display:block;width:100%;height:auto;max-height:60vh;object-fit:contain;background:#fff}
 .peek p{margin:0;padding:8px 12px;font:600 13px/1.35 "Plus Jakarta Sans",sans-serif;background:#0f1b33;color:#fff}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.peek{display:none}}
+/* Shorts row: same drag cursor as the work carousel */
+#rail .wc-cur{z-index:4}
+#rail:hover .wc-cur{opacity:1;scale:1}
+#rail .work.drag~.wc-cur{scale:.8}
+#rail .work.glide{scroll-snap-type:none}
+@media(hover:hover) and (pointer:fine){#rail,#rail .work,#rail .work.drag{cursor:none}#rail .work .item,#rail .work button,#rail .work a{cursor:none}}
+@media(hover:hover){#rail .work.drag *{pointer-events:none}}
 </style>
 </head>
 <body>
@@ -415,8 +413,7 @@ nav.open .menu .x2{display:block}
 <section class="band ink" id="work"><div class="wrap">
 <div class="head"><div><h2>Creative work: Faceless Shorts</h2><p class="soft" style="margin-top:10px">A YouTube Shorts series I script, voice and animate myself: one animal, one surprising fact, under a minute.</p></div>
 <div class="acts" style="align-items:center"><div class="chips" id="chips" role="group" aria-label="Filter by habitat"></div><a class="btn yt" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z" fill="#fff"/><path d="m9.8 15.1 5.8-3.1-5.8-3.1z" fill="#ff0033"/></svg>Visit my channel</a></div></div>
-<div class="rail" id="rail"><div class="work" id="work-list" tabindex="0" role="region" aria-label="Shorts episodes, scroll sideways"></div></div>
-<div class="railbar"><button class="arw" type="button" id="rPrev" aria-label="Previous episodes"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="track" aria-hidden="true"><span id="rThumb"></span></div><span class="rcount" id="rCount" aria-live="polite"></span><button class="arw" type="button" id="rNext" aria-label="More episodes"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="rail" id="rail"><div class="work" id="work-list" tabindex="0" role="region" aria-label="Shorts episodes. Drag or use the arrow keys to browse"></div><span class="wc-cur" id="rCur" aria-hidden="true">Drag</span></div>
 <p class="empty" id="empty">No episodes in this group yet.</p>
 </div></section>
 
@@ -615,27 +612,29 @@ document.querySelectorAll('[data-count]').forEach(el=>uxCnt.observe(el));
 if(!uxRM&&matchMedia('(hover: hover)').matches){
 document.querySelectorAll('#heroPhones .phone').forEach(ph=>{ph.addEventListener('pointermove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.setProperty('--ry',(x*18).toFixed(2)+'deg');ph.style.setProperty('--rx',(-y*18).toFixed(2)+'deg')});ph.addEventListener('pointerleave',()=>{ph.style.setProperty('--ry','0deg');ph.style.setProperty('--rx','0deg')})});
 document.querySelectorAll('.panel').forEach(pa=>pa.addEventListener('pointermove',e=>{const r=pa.getBoundingClientRect();pa.style.setProperty('--mx',(e.clientX-r.left)+'px');pa.style.setProperty('--my',(e.clientY-r.top)+'px')}))}
-const rl=$('#work-list'),rPrev=$('#rPrev'),rNext=$('#rNext');
-const railStep=()=>{const it=rl.querySelector('.item');return it?it.getBoundingClientRect().width+20:300};
-window.railUpd=()=>{const max=rl.scrollWidth-rl.clientWidth,x=rl.scrollLeft,items=rl.children.length;
-rPrev.disabled=x<=2;rNext.disabled=x>=max-2;const rw=$('#rail');if(rw.classList.contains('fl')!==(x>2))rw.classList.toggle('fl',x>2);if(rw.classList.contains('fr')!==(x<max-2))rw.classList.toggle('fr',x<max-2);
-const vis=Math.max(1,Math.round(rl.clientWidth/railStep())),first=Math.min(items,Math.round(x/railStep())+1),last=Math.min(items,first+vis-1);
-$('#rThumb').style.width=(max>0?Math.max(12,(rl.clientWidth/rl.scrollWidth)*100):100)+'%';$('#rThumb').style.left=(max>0?(x/rl.scrollWidth)*100:0)+'%';
-$('#rCount').textContent=items?(last>first?`${first}–${last} of ${items}`:`${first} of ${items}`):'';
-document.querySelector('.railbar').classList.toggle('solo',max<=2)};
+const rl=$('#work-list'),rw=$('#rail');
+const railStep=()=>{const it=rl.querySelector('.item');return it?it.getBoundingClientRect().width+parseFloat(getComputedStyle(rl).columnGap||20):300};
+window.railUpd=()=>{const max=rl.scrollWidth-rl.clientWidth,x=rl.scrollLeft;if(rw.classList.contains('fl')!==(x>2))rw.classList.toggle('fl',x>2);if(rw.classList.contains('fr')!==(x<max-2))rw.classList.toggle('fr',x<max-2)};
 rl.addEventListener('scroll',railUpd,{passive:true});addEventListener('resize',railUpd);
-const railTo=dx=>rl.scrollTo({left:Math.max(0,Math.min(rl.scrollWidth-rl.clientWidth,rl.scrollLeft+dx)),behavior:uxRM?'auto':'smooth'});
-const railGo=d=>railTo(d*Math.max(railStep(),Math.floor(rl.clientWidth/railStep())*railStep()));
-rPrev.onclick=()=>railGo(-1);rNext.onclick=()=>railGo(1);
-rl.addEventListener('keydown',e=>{if(e.target!==rl)return;if(e.key==='ArrowRight'){e.preventDefault();railTo(railStep())}if(e.key==='ArrowLeft'){e.preventDefault();railTo(-railStep())}});
+// Same drag as the work carousel: grab and pull, then snap one card on in the direction you flicked
+const railAt=()=>Math.round(rl.scrollLeft/railStep());
+let rlAnim=0;
+const railGoI=i=>{const n=Math.max(0,Math.min(rl.children.length-1,i)),to=Math.max(0,Math.min(rl.scrollWidth-rl.clientWidth,n*railStep())),from=rl.scrollLeft;cancelAnimationFrame(rlAnim);
+  rl.classList.add('glide');if(uxRM||Math.abs(to-from)<1){rl.scrollLeft=to;rl.classList.remove('glide');return}
+  const t0=performance.now(),dur=520;const f=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,4);rl.scrollLeft=from+(to-from)*e;if(k<1)rlAnim=requestAnimationFrame(f);else rl.classList.remove('glide')};rlAnim=requestAnimationFrame(f)};
+rl.addEventListener('keydown',e=>{if(e.target!==rl)return;if(e.key==='ArrowRight'){e.preventDefault();railGoI(railAt()+1)}if(e.key==='ArrowLeft'){e.preventDefault();railGoI(railAt()-1)}});
 let dr=null;
-rl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;dr={x:e.clientX,s:rl.scrollLeft,moved:false,v:0,lx:e.clientX,lt:performance.now()}});
-addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(!dr.moved&&Math.abs(dx)>6){dr.moved=true;rl.classList.add('drag')}if(dr.moved){rl.scrollLeft=dr.s-dx;const t=performance.now();dr.v=(e.clientX-dr.lx)/Math.max(1,t-dr.lt);dr.lx=e.clientX;dr.lt=t}});
-addEventListener('pointerup',()=>{if(!dr)return;const d=dr;dr=null;if(!d.moved)return;
-if(!uxRM)railTo(-d.v*260);
-setTimeout(()=>rl.classList.remove('drag'),uxRM?0:350);
-const eat=ev=>{ev.stopPropagation();ev.preventDefault()};rl.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>rl.removeEventListener('click',eat,true),400)});
+rl.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;cancelAnimationFrame(rlAnim);rl.classList.remove('glide');dr={x:e.clientX,s:rl.scrollLeft,i:railAt(),moved:false}});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;if(!dr.moved&&Math.abs(dx)>4){dr.moved=true;rl.classList.add('drag')}if(dr.moved)rl.scrollLeft=dr.s-dx});
+addEventListener('pointerup',e=>{if(!dr)return;const d=dr;dr=null;if(!d.moved)return;const dx=e.clientX-d.x;
+  const near=railAt();rl.classList.add('glide');rl.classList.remove('drag');railGoI(Math.abs(near-d.i)>=1?near:d.i+(dx<-40?1:dx>40?-1:0));
+  const eat=ev=>{ev.stopPropagation();ev.preventDefault()};rl.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>rl.removeEventListener('click',eat,true),400)});
 rl.addEventListener('dragstart',e=>e.preventDefault());
+// Round yellow "Drag" cursor follows the mouse over the row
+(()=>{const cur=$('#rCur');let tx=0,ty=0,cx=0,cy=0,on=false,fr=0,first=true;
+const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;if(on||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)fr=requestAnimationFrame(loop)};
+rw.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=rw.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(first){cx=tx;cy=ty;first=false}if(!on){on=true;cancelAnimationFrame(fr);fr=requestAnimationFrame(loop)}});
+rw.addEventListener('pointerleave',()=>{on=false;first=true})})();
 railUpd();
 const edgeFade=(sc,wr)=>{const f=()=>{const max=sc.scrollWidth-sc.clientWidth,x=sc.scrollLeft;if(wr.classList.contains('fl')!==(x>2))wr.classList.toggle('fl',x>2);if(wr.classList.contains('fr')!==(x<max-2))wr.classList.toggle('fr',x<max-2)};sc.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()};
 edgeFade($('#heroPhones'),$('#hrail'));
@@ -646,7 +645,7 @@ sc.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||sc.classList.c
 if(x>r.width-zone&&sc.scrollLeft<max-1)k=(x-(r.width-zone))/zone;else if(x<zone&&sc.scrollLeft>1)k=-(zone-x)/zone;
 v=Math.sign(k)*Math.pow(Math.abs(k),1.4)*13;if(v){sc.classList.add('rolling');if(!raf){lt=0;raf=requestAnimationFrame(tick)}}else stop()});
 sc.addEventListener('pointerleave',stop);sc.addEventListener('pointerdown',stop)};
-edgeRoll($('#heroPhones'));edgeRoll(rl);
+edgeRoll($('#heroPhones'));
 // ---- Draggable work carousel: snap, mouse drag, arrows and keys; the centred card enlarges on click ----
 (()=>{const T=$('#wcTrack');if(!T)return;
 const W=[];for(const k of ['gd','dm'])for(const[h,im]of G[k])for(const[f,a,t,d]of im)W.push({f,a,name:t||h,desc:d||a.replace(/^Relevance score fix: /,'Relevance fix: '),fit:k==='dm'});
