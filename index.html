@@ -648,7 +648,9 @@ sc.addEventListener('pointerleave',stop);sc.addEventListener('pointerdown',stop)
 edgeRoll($('#heroPhones'));
 // ---- Draggable work carousel: snap, mouse drag, arrows and keys; the centred card enlarges on click ----
 (()=>{const T=$('#wcTrack');if(!T)return;
-const W=[];for(const k of ['gd','dm'])for(const[h,im]of G[k])for(const[f,a,t,d]of im)W.push({f,a,name:t||h,desc:d||a.replace(/^Relevance score fix: /,'Relevance fix: '),fit:k==='dm'});
+// Order: GoHighLevel, then Ads, then SEO (digital marketing first), then graphic design
+const rank=h=>/GoHighLevel/.test(h)?0:/Ads/.test(h)?1:2;
+const W=[];for(const k of ['dm','gd'])for(const[h,im]of (k==='dm'?[...G[k]].sort((x,y)=>rank(x[0])-rank(y[0])):G[k]))for(const[f,a,t,d]of im)W.push({f,a,name:t||h,desc:d||a.replace(/^Relevance score fix: /,'Relevance fix: '),fit:k==='dm'});
 T.innerHTML=W.map((w,i)=>`<button type="button" class="wc-card${w.fit?' fit':''}" data-i="${i}" aria-label="${w.name}: ${w.desc}" tabindex="-1"><img src="img/${w.f}.jpg" alt="" decoding="async" draggable="false"></button>`).join('');
 const cards=[...T.children],RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let idx=-1,raf=0;
 const show=i=>{if(i===idx)return;idx=i;const w=W[i];$('#wcWho').innerHTML=`<b>${w.name}</b><span>${w.desc}</span>`;$('#wcWho').style.animation='none';void $('#wcWho').offsetWidth;$('#wcWho').style.animation='';cards.forEach((c,k)=>c.setAttribute('aria-current',k===i))};
