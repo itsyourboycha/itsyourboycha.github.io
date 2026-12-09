@@ -533,8 +533,10 @@ const eps=[
 
 eps.forEach((e,i)=>{e.n=e.n||'Ep '+String(i+1).padStart(2,'0');e.caps=e.caps||[];e.id=e.id||e.yt});
 const $=s=>document.querySelector(s);
-const thumb=e=>`<img src="https://i.ytimg.com/vi/${e.yt}/oar2.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'}">`;
-const card=(e,i)=>`<button class="phone" type="button" data-i="${i}" aria-label="Play ${e.n}: ${e.title}">${e.art?e.art():thumb(e)}<span class="ep">${e.n}</span>${i===eps.length-1?'<span class="new">NEW</span>':''}<span class="play"></span>${e.caps[0]?`<span class="cap">${e.caps[0]}</span>`:''}</button>`;
+// Each Short's own custom thumbnail: YouTube stores it as the centre strip of the 16:9 image (blurred bars either
+// side), so it's cropped to the phone's 9:16 frame with object-fit: cover
+const thumb=e=>`<img src="https://i.ytimg.com/vi/${e.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'}">`;
+const card=(e,i)=>`<button class="phone" type="button" data-i="${i}" aria-label="Play ${e.n}: ${e.title}">${thumb(e)}<span class="ep">${e.n}</span>${i===eps.length-1?'<span class="new">NEW</span>':''}<span class="play"></span></button>`;
 $('#heroPhones').innerHTML=eps.map((e,i)=>[e,i]).reverse().map(([e,i])=>card(e,i)).join('');
 $('#epCount').textContent=eps.length;
 
