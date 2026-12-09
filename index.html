@@ -328,7 +328,7 @@ nav.open .menu .x2{display:block}
 .wc-card.fit img{object-fit:contain;padding:10px}
 .wc-card::after{content:'';position:absolute;inset:0;background:#0b1120;opacity:calc(var(--k)*.45);pointer-events:none;transition:opacity .2s}
 .wc-card[aria-current=true]{box-shadow:0 0 0 3px var(--acc),0 18px 40px rgba(0,0,0,.3)}
-.wc-cur{position:absolute;left:0;top:0;z-index:3;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--acc);box-shadow:0 6px 18px -4px rgba(0,0,0,.45);opacity:0;scale:.4;transition:opacity .25s,scale .45s cubic-bezier(.16,1,.3,1)}
+.wc-cur{position:absolute;left:0;top:0;z-index:3;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;opacity:0;scale:.4;transition:opacity .25s,scale .45s cubic-bezier(.16,1,.3,1)}
 .wc-stage:hover .wc-cur{opacity:1;scale:1}.wc-track.drag~.wc-cur{scale:.8}
 @media(hover:hover) and (pointer:fine){.wc-stage{cursor:none}}
 @media(hover:none){.wc-cur{display:none}}
@@ -352,6 +352,14 @@ nav.open .menu .x2{display:block}
 #rail .work.glide{scroll-snap-type:none}
 @media(hover:hover) and (pointer:fine){#rail,#rail .work,#rail .work.drag{cursor:none}#rail .work .item,#rail .work button,#rail .work a{cursor:none}}
 @media(hover:hover){#rail .work.drag *{pointer-events:none}}
+/* Yellow cursor icons */
+.wc-cur .yc-b{position:absolute;inset:0;border-radius:50%;background:var(--acc);box-shadow:0 8px 22px -6px rgba(0,0,0,.5)}
+.wc-cur .yc-i{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;fill:none;stroke:#0f1b33;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:0;scale:calc(var(--z,1)*.5);transition:opacity .2s,scale .3s cubic-bezier(.16,1,.3,1)}
+.wc-cur .yc-i path.f{fill:#0f1b33;stroke-width:1.5}
+.wc-cur[data-m=drag] .yc-drag,.wc-cur[data-m=grab] .yc-drag,.wc-cur[data-m=view] .yc-view,.wc-cur[data-m=play] .yc-play,.wc-cur[data-m=next] .yc-next,.wc-cur[data-m=prev] .yc-prev{opacity:1;scale:var(--z,1)}
+.wc-cur .yc-drag path{transition:translate .3s cubic-bezier(.16,1,.3,1)}
+.wc-cur[data-m=grab] .yc-drag path:first-child{translate:-2.5px 0}.wc-cur[data-m=grab] .yc-drag path:last-child{translate:2.5px 0}
+.wc-cur[data-m=play] .yc-play{translate:1px 0}
 </style>
 </head>
 <body>
@@ -630,11 +638,30 @@ addEventListener('pointerup',e=>{if(!dr)return;const d=dr;dr=null;if(!d.moved)re
   const near=railAt();rl.classList.add('glide');rl.classList.remove('drag');railGoI(Math.abs(near-d.i)>=1?near:d.i+(dx<-40?1:dx>40?-1:0));
   const eat=ev=>{ev.stopPropagation();ev.preventDefault()};rl.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>rl.removeEventListener('click',eat,true),400)});
 rl.addEventListener('dragstart',e=>e.preventDefault());
-// Round yellow "Drag" cursor follows the mouse over the row
-(()=>{const cur=$('#rCur');let tx=0,ty=0,cx=0,cy=0,on=false,fr=0,first=true;
-const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;if(on||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)fr=requestAnimationFrame(loop)};
-rw.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=rw.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(first){cx=tx;cy=ty;first=false}if(!on){on=true;cancelAnimationFrame(fr);fr=requestAnimationFrame(loop)}});
-rw.addEventListener('pointerleave',()=>{on=false;first=true})})();
+// ---- Yellow cursor for the draggable rows: its icon tells you what a click or drag will do ----
+// modes: drag (arrows), grab (arrows spread, while dragging), view (magnifier), play, next, prev
+function yCursor(area,cur,modeAt){
+  if(!cur||!matchMedia('(hover: hover) and (pointer: fine)').matches)return;
+  const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,
+    ch=d=>`<path d="${d}"/>`;
+  cur.innerHTML=`<i class="yc-b"></i><svg class="yc-i yc-drag" viewBox="0 0 24 24">${ch('M8 7 3 12l5 5')}${ch('m16 7 5 5-5 5')}</svg>`+
+    `<svg class="yc-i yc-view" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/>${ch('m15 15 5 5')}${ch('M10.5 8v5M8 10.5h5')}</svg>`+
+    `<svg class="yc-i yc-play" viewBox="0 0 24 24"><path class="f" d="M8 5.5v13l10.5-6.5z"/></svg>`+
+    `<svg class="yc-i yc-next" viewBox="0 0 24 24">${ch('m9 5 7 7-7 7')}</svg><svg class="yc-i yc-prev" viewBox="0 0 24 24">${ch('M15 5 8 12l7 7')}</svg>`;
+  const blob=cur.firstChild;let tx=0,ty=0,px=0,py=0,cx=0,cy=0,on=false,fr=0,first=true,st=1,ang=0,sz=1,m='';
+  const loop=()=>{const dx=tx-cx,dy=ty-cy;cx+=dx*.2;cy+=dy*.2;
+    const el=document.elementFromPoint(px,py),nm=on&&el?modeAt(el):m;if(nm!==m){m=nm;cur.dataset.m=m}
+    const sp=RM?0:Math.min(1,Math.hypot(dx,dy)/90);st+=((1+sp*.45)-st)*.22;if(sp>.03)ang=Math.atan2(dy,dx)*57.3;
+    const goal=({view:1.6,play:1.6,grab:.85})[m]||1;sz+=(goal-sz)*.2;
+    cur.style.transform=`translate(${cx}px,${cy}px)`;cur.style.setProperty('--z',sz.toFixed(3));
+    blob.style.transform=`rotate(${ang.toFixed(1)}deg) scale(${(st*sz).toFixed(3)},${(sz/Math.sqrt(st)).toFixed(3)})`;
+    if(on||Math.abs(dx)+Math.abs(dy)>.5||Math.abs(st-1)>.01||Math.abs(goal-sz)>.01)fr=requestAnimationFrame(loop);else fr=0};
+  const kick=()=>{if(!fr)fr=requestAnimationFrame(loop)};
+  area.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=area.getBoundingClientRect();px=e.clientX;py=e.clientY;tx=px-r.left;ty=py-r.top;if(first){cx=tx;cy=ty;first=false}on=true;const nm=modeAt(e.target);if(nm!==m){m=nm;cur.dataset.m=m}kick()});
+  area.addEventListener('pointerdown',kick);addEventListener('pointerup',kick);
+  area.addEventListener('scroll',kick,{passive:true,capture:true});
+  area.addEventListener('pointerleave',()=>{on=false;first=true})}
+yCursor(rw,$('#rCur'),el=>rl.classList.contains('drag')?'grab':el.closest('#work-list .phone,#work-list .btn')?'play':'drag');
 railUpd();
 const edgeFade=(sc,wr)=>{const f=()=>{const max=sc.scrollWidth-sc.clientWidth,x=sc.scrollLeft;if(wr.classList.contains('fl')!==(x>2))wr.classList.toggle('fl',x>2);if(wr.classList.contains('fr')!==(x<max-2))wr.classList.toggle('fr',x<max-2)};sc.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()};
 edgeFade($('#heroPhones'),$('#hrail'));
@@ -667,11 +694,7 @@ T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)re
   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
 T.addEventListener('click',e=>{const c=e.target.closest('.wc-card');if(dragged){dragged=false;return}if(!c)return;const i=+c.dataset.i;i===idx?enlarge(i):go(i)});
 T.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(idx)}});
-// Round "Drag" cursor follows the mouse with a soft lag
-const st=T.parentElement,cur=$('#wcCur');let tx=0,ty=0,cx=0,cy=0,on=false,fr=0;
-const loop=()=>{cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;if(on||Math.abs(tx-cx)+Math.abs(ty-cy)>.5)fr=requestAnimationFrame(loop)};
-st.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=st.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(!on){on=true;if(!cx&&!cy){cx=tx;cy=ty}cancelAnimationFrame(fr);fr=requestAnimationFrame(loop)}});
-st.addEventListener('pointerleave',()=>{on=false});
+yCursor(T.parentElement,$('#wcCur'),el=>{if(T.classList.contains('drag')&&dragged)return'grab';const c=el.closest('.wc-card');if(!c)return'drag';const i=+c.dataset.i;return i===idx?'view':i>idx?'next':'prev'});
 update();})();
 // ---- Gallery hover: a larger preview floats beside the cursor, tilting with its speed ----
 (()=>{const pk=$('#peek');if(!pk||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
