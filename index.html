@@ -390,7 +390,7 @@ nav.open .menu .x2{display:block}
 <section class="band" id="portfolio"><div class="wrap">
 <div class="head"><h2>Portfolio</h2><p style="max-width:30em">Real samples from client work in marketing, design and video. Tap any image to enlarge it.</p></div>
 <div class="wc" aria-label="Featured work">
-<div class="wc-stage"><div class="wc-track" id="wcTrack" tabindex="0" aria-label="Featured work. Drag or use the arrow keys to browse, Enter to enlarge"></div><span class="wc-cur" id="wcCur" aria-hidden="true"></span></div>
+<div class="wc-stage"><div class="wc-track" id="wcTrack" tabindex="0" aria-label="Featured work. Drag or use the arrow keys to browse, click or press Enter to view an image"></div><span class="wc-cur" id="wcCur" aria-hidden="true"></span></div>
 <div class="wc-foot"><div class="wc-who" id="wcWho" aria-live="polite"></div></div>
 </div>
 <div class="tabs" role="tablist" aria-label="Portfolio categories">
@@ -692,9 +692,9 @@ T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)re
   const mv=ev=>{const dx=ev.clientX-x0;if(Math.abs(dx)>4)dragged=true;T.scrollLeft=s0-dx};
   const up=ev=>{T.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);const dx=ev.clientX-x0;if(dragged)go(idx+(dx<-40?1:dx>40?-1:0))};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
-T.addEventListener('click',e=>{const c=e.target.closest('.wc-card');if(dragged){dragged=false;return}if(!c)return;const i=+c.dataset.i;i===idx?enlarge(i):go(i)});
+T.addEventListener('click',e=>{const c=e.target.closest('.wc-card');if(dragged){dragged=false;return}if(!c)return;const i=+c.dataset.i;if(i!==idx)go(i);enlarge(i)});
 T.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx+1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(idx-1)}else if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge(idx)}});
-yCursor(T.parentElement,$('#wcCur'),el=>{if(T.classList.contains('drag')&&dragged)return'grab';const c=el.closest('.wc-card');if(!c)return'drag';const i=+c.dataset.i;return i===idx?'view':i>idx?'next':'prev'});
+yCursor(T.parentElement,$('#wcCur'),el=>{if(T.classList.contains('drag')&&dragged)return'grab';const c=el.closest('.wc-card');if(!c)return'drag';return'view'});
 update();})();
 // ---- Gallery hover: a larger preview floats beside the cursor, tilting with its speed ----
 (()=>{const pk=$('#peek');if(!pk||!matchMedia('(hover: hover) and (pointer: fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
