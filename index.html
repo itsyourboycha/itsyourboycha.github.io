@@ -688,8 +688,9 @@ T.addEventListener('scroll',sched,{passive:true});addEventListener('resize',sche
 const go=i=>{const n=Math.max(0,Math.min(W.length-1,i)),c=cards[n];T.scrollTo({left:c.offsetLeft-(T.clientWidth-c.offsetWidth)/2,behavior:RM?'auto':'smooth'})};
 const enlarge=i=>{lbShow(all.findIndex(x=>x[0]===W[i].f));if(!lb.open)lb.showModal()};
 let dragged=false;
-T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const x0=e.clientX,s0=T.scrollLeft;dragged=false;T.classList.add('drag');
-  const mv=ev=>{const dx=ev.clientX-x0;if(Math.abs(dx)>4)dragged=true;T.scrollLeft=s0-dx};
+T.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;const x0=e.clientX,s0=T.scrollLeft;dragged=false;
+  // switch to drag mode only once the mouse really moves, so a plain click still reaches the image
+  const mv=ev=>{const dx=ev.clientX-x0;if(!dragged&&Math.abs(dx)>4){dragged=true;T.classList.add('drag')}if(dragged)T.scrollLeft=s0-dx};
   const up=ev=>{T.classList.remove('drag');removeEventListener('pointermove',mv);removeEventListener('pointerup',up);const dx=ev.clientX-x0;if(dragged)go(idx+(dx<-40?1:dx>40?-1:0))};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
 T.addEventListener('click',e=>{const c=e.target.closest('.wc-card');if(dragged){dragged=false;return}if(!c)return;const i=+c.dataset.i;if(i!==idx)go(i);enlarge(i)});
