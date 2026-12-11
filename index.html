@@ -381,6 +381,8 @@ nav ul.lq a::after{display:none}
 nav ul.lq a:hover,nav ul.lq a.on{color:#fff}
 nav ul.lq a:focus-visible{outline:2px solid rgba(243,193,58,.8);outline-offset:-4px;border-radius:22px}}
 @media(max-width:720px){nav ul.lq .lq-gl,nav ul.lq .lq-ic{display:none}}
+.pinoy{border-top:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
+#pin-list{padding-bottom:6px}
 </style>
 </head>
 <body>
@@ -446,6 +448,12 @@ nav ul.lq a:focus-visible{outline:2px solid rgba(243,193,58,.8);outline-offset:-
 <p class="empty" id="empty">No episodes in this group yet.</p>
 </div></section>
 
+<section class="band ink pinoy" id="pinoy"><div class="wrap">
+<div class="head"><div><h2>Creative work: Stick Man Pinoy</h2><p class="soft" style="margin-top:10px">My second YouTube channel: Taglish stickman comedy Shorts about relatable Filipino barkada and family moments, which I write, voice and animate myself.</p></div>
+<div class="acts" style="align-items:center"><a class="btn yt" href="https://www.youtube.com/@stickmanpinoy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z" fill="#fff"/><path d="m9.8 15.1 5.8-3.1-5.8-3.1z" fill="#ff0033"/></svg>Visit Stick Man Pinoy</a></div></div>
+<div class="work" id="pin-list" tabindex="0" role="region" aria-label="Stick Man Pinoy videos"></div>
+</div></section>
+
 <section class="band alt" id="about"><div class="wrap about">
 <div><div class="mehead"><img class="me" src="img/pic.jpg" alt="Portrait of Charlito Rebuyas" width="120" height="120"><h2>About me</h2></div><div style="margin-top:20px">
 <p>I help businesses improve their online presence through SEO, digital marketing and creative design. My work covers keyword research, website optimization, content planning, paid advertising, social media support and engaging marketing assets.</p>
@@ -500,7 +508,7 @@ nav ul.lq a:focus-visible{outline:2px solid rgba(243,193,58,.8);outline-offset:-
 <div class="info"><span class="tag" id="pTag" style="color:var(--acct);font-weight:700"></span><h3 id="pTitle"></h3>
 <p class="kf">Key facts</p><ul class="caps" id="pCaps"></ul>
 <div class="ctl"><a class="btn" id="pYT" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn ghost" id="pPrev" type="button">Previous</button><button class="btn ghost" id="pNext" type="button">Next</button></div>
-<p class="sample" style="margin-top:14px">From my channel <a href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Animal Facts Kiddo</a>. Arrow keys switch episodes, Esc closes.</p></div>
+<p class="sample" style="margin-top:14px">From my channel <a id="pCh" href="https://www.youtube.com/@animalsfactkiddo" target="_blank" rel="noopener">Animal Facts Kiddo</a>. Arrow keys switch episodes, Esc closes.</p></div>
 <button class="btn ghost x" id="pClose" type="button" aria-label="Close player">Close</button>
 </div></dialog>
 
@@ -540,9 +548,15 @@ const $=s=>document.querySelector(s);
 // Each Short's own custom thumbnail: YouTube stores it as the centre strip of the 16:9 image (blurred bars either
 // side), so it's cropped to the phone's 9:16 frame with object-fit: cover
 const thumb=e=>`<img src="https://i.ytimg.com/vi/${e.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src='https://i.ytimg.com/vi/${e.yt}/hqdefault.jpg'}">`;
+// Second channel: Stick Man Pinoy (newest last, like eps)
+const pin=[
+{yt:'rKbNYnGb-eg',n:'Trailer',tag:'Channel trailer',title:'Welcome sa STICK MAN PINOY!',sum:'Meet the barkada: kwentong barkada na sobrang relatable, in Taglish.',caps:['The tropa who always says "OTW na ako!" but is still in the shower.','The friend who always promises "bayaran kita bukas!"','And of course, Mama and the flying tsinelas.','New Taglish stickman comedy Shorts for every Pinoy who loves a good laugh.']}];
+pin.forEach(e=>{e.caps=e.caps||[];e.ch='Stick Man Pinoy';e.chUrl='https://www.youtube.com/@stickmanpinoy'});
+eps.forEach(e=>{e.ch='Animal Facts Kiddo';e.chUrl='https://www.youtube.com/@animalsfactkiddo'});
 const card=(e,i)=>`<button class="phone" type="button" data-i="${i}" aria-label="Play ${e.n}: ${e.title}">${thumb(e)}<span class="ep">${e.n}</span>${i===eps.length-1?'<span class="new">NEW</span>':''}<span class="play"></span></button>`;
 $('#heroPhones').innerHTML=eps.map((e,i)=>[e,i]).reverse().map(([e,i])=>card(e,i)).join('');
 $('#epCount').textContent=eps.length;
+$('#pin-list').innerHTML=pin.map((e,i)=>[e,i]).reverse().map(([e,i])=>`<article class="item"><button class="phone" type="button" data-p="${i}" aria-label="Play ${e.n}: ${e.title}">${thumb(e)}<span class="ep">${e.n}</span>${i===pin.length-1?'<span class="new">NEW</span>':''}<span class="play"></span></button><div><span class="tag">${e.n} · ${e.tag}</span><h3>${e.title}</h3><p>${e.sum}</p><button class="btn" type="button" data-p="${i}">Play video</button></div></article>`).join('');
 
 const tags=['All',...new Set(eps.map(e=>e.tag))];
 let tag='All';
@@ -587,13 +601,14 @@ $('#lbNext').onclick=()=>lbShow(li+1);
 $('#lbClose').onclick=()=>lb.close();
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')lbShow(li+1);else if(e.key==='ArrowLeft')lbShow(li-1)});
-const dlg=$('#dlg');let cur=0;
-const load=i=>{cur=(i+eps.length)%eps.length;const e=eps[cur],url='https://www.youtube.com/shorts/'+e.yt;
+const dlg=$('#dlg');let cur=0,L=eps;
+const load=i=>{cur=(i+L.length)%L.length;const e=L[cur],url='https://www.youtube.com/shorts/'+e.yt;
 $('#stage').innerHTML=`<a class="fb" href="${url}" target="_blank" rel="noopener">Watch this Short on YouTube</a><iframe src="https://www.youtube.com/embed/${e.yt}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="${e.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>`;
 $('#pTag').textContent=e.n+' · '+e.tag;$('#pTitle').textContent=e.title;$('#pYT').href=url;
-$('#pCaps').innerHTML=e.caps.map(c=>`<li>${c}</li>`).join('')};
-const open=i=>{load(i);if(!dlg.open)dlg.showModal()};
-document.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(b&&!dlg.contains(b))open(+b.dataset.i)});
+$('#pCaps').innerHTML=e.caps.map(c=>`<li>${c}</li>`).join('');
+const ch=$('#pCh');ch.textContent=e.ch;ch.href=e.chUrl;$('#pPrev').hidden=$('#pNext').hidden=L.length<2};
+const open=(i,list=eps)=>{L=list;load(i);if(!dlg.open)dlg.showModal()};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-i],[data-p]');if(!b||dlg.contains(b))return;if(b.dataset.p!=null)open(+b.dataset.p,pin);else open(+b.dataset.i)});
 $('#pPrev').onclick=()=>load(cur-1);
 $('#pNext').onclick=()=>load(cur+1);
 $('#pClose').onclick=()=>dlg.close();
